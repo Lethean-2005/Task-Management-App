@@ -1,0 +1,352 @@
+/* ===== Custom select (trigger + option panel over a hidden native <select>) ===== */
+
+.custom-select {
+    position: relative;
+}
+
+.custom-select-native {
+    display: none;
+}
+
+.custom-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    background-color: #f9fafb;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: #111827;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-select-trigger:hover {
+    border-color: #d1d5db;
+}
+
+.custom-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.custom-select-trigger i {
+    font-size: 12px;
+    color: #9ca3af;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.custom-select.open .custom-select-trigger {
+    border-color: #9C6CFE;
+    box-shadow: 0 0 0 3px rgba(156, 108, 254, 0.15);
+}
+
+.custom-select.open .custom-select-trigger i {
+    transform: rotate(180deg);
+}
+
+.custom-select-panel {
+    /* Fixed + portaled onto <body> by initCustomSelect() so it can render outside a
+       scrollable/transformed modal without being clipped or cut off. */
+    position: fixed;
+    background-color: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 5px;
+    box-shadow: 0 12px 30px rgba(17, 24, 39, 0.14);
+    padding: 6px;
+    z-index: 4000;
+    max-height: 220px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    pointer-events: none;
+}
+
+.custom-select-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.custom-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: #374151;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-select-option:hover {
+    background-color: #f3e8ff;
+    color: #7C4DFF;
+}
+
+.custom-select-option.selected {
+    color: #7C4DFF;
+    font-weight: 600;
+}
+
+.custom-select-check {
+    font-size: 13px;
+    color: #7C4DFF;
+    opacity: 0;
+    flex-shrink: 0;
+}
+
+.custom-select-option.selected .custom-select-check {
+    opacity: 1;
+}
+
+.custom-select-lead-icon {
+    color: #9C6CFE;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+body.dark-mode .custom-select-trigger {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #e5e7eb;
+}
+
+body.dark-mode .custom-select-trigger:hover {
+    border-color: #333a45;
+}
+
+body.dark-mode .custom-select-panel {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .custom-select-option {
+    color: #d1d5db;
+}
+
+body.dark-mode .custom-select-option:hover,
+body.dark-mode .custom-select-option.selected {
+    background-color: #2a2338;
+    color: #c4b5fd;
+}
+
+body.dark-mode .custom-select-check {
+    color: #c4b5fd;
+}
+
+/* ===== Custom date picker (calendar panel over a hidden native date <input>) ===== */
+
+.custom-datepicker-native {
+    display: none;
+}
+
+.custom-datepicker-trigger > i:first-child {
+    color: #9C6CFE;
+    font-size: 13px;
+}
+
+.custom-datepicker-value {
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.custom-datepicker-value.is-placeholder {
+    color: #9ca3af;
+}
+
+.custom-datepicker-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 24, 39, 0.4);
+    z-index: 3999;
+}
+
+.custom-datepicker-overlay.open {
+    display: block;
+}
+
+/* The date picker pops up centered on screen (with its own backdrop above),
+   rather than anchored below the trigger like the other custom-select panels. */
+.custom-datepicker-panel {
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    padding: 8px;
+    max-height: none;
+    overflow: visible;
+    transform: translate(-50%, -50%) scale(0.96);
+}
+
+.custom-datepicker-panel.open {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.datepicker-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+/* Month/year pickers inside the calendar header use the same custom-select
+   trigger+panel component as everywhere else, sized down and color-only (no
+   background/border) to fit the compact header row. */
+.datepicker-header-picker {
+    width: auto;
+    flex-shrink: 0;
+}
+
+.datepicker-header-picker .custom-select-trigger {
+    border: none;
+    background-color: transparent;
+    padding: 3px 16px 3px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7C4DFF;
+    width: auto;
+}
+
+.datepicker-header-picker .custom-select-trigger i {
+    color: #9C6CFE;
+    font-size: 9px;
+}
+
+.datepicker-header-picker .custom-select-panel {
+    /* positionPanel() sets width inline from the (narrow) trigger's own width;
+       force a usable minimum so month names don't get cramped. */
+    width: 100px !important;
+    max-height: none;
+    overflow: visible;
+    z-index: 4001;
+}
+
+.datepicker-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.datepicker-nav-btn {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background: none;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 9px;
+    transition: color 0.15s ease;
+}
+
+.datepicker-nav-btn:hover {
+    color: #7C4DFF;
+}
+
+.datepicker-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #9ca3af;
+    margin-bottom: 2px;
+}
+
+.datepicker-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+}
+
+.datepicker-day {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background: none;
+    font-size: 10.5px;
+    color: #374151;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.datepicker-day:hover {
+    color: #7C4DFF;
+}
+
+.datepicker-day.muted {
+    color: #d1d5db;
+}
+
+.datepicker-day.today {
+    color: #9C6CFE;
+    font-weight: 700;
+}
+
+.datepicker-day.selected {
+    color: #7C4DFF;
+    font-weight: 700;
+}
+
+body.dark-mode .datepicker-header-picker .custom-select-trigger {
+    color: #c4b5fd;
+}
+
+body.dark-mode .datepicker-header-picker .custom-select-trigger i {
+    color: #a78bfa;
+}
+
+body.dark-mode .datepicker-nav-btn {
+    color: #6b7280;
+}
+
+body.dark-mode .datepicker-nav-btn:hover {
+    color: #c4b5fd;
+}
+
+body.dark-mode .datepicker-day {
+    color: #d1d5db;
+}
+
+body.dark-mode .datepicker-day:hover {
+    color: #c4b5fd;
+}
+
+body.dark-mode .datepicker-day.muted {
+    color: #4b5563;
+}
+
+body.dark-mode .datepicker-day.today,
+body.dark-mode .datepicker-day.selected {
+    color: #c4b5fd;
+}
+
+body.dark-mode .custom-datepicker-value.is-placeholder {
+    color: #6b7280;
+}

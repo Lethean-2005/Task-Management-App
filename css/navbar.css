@@ -1,0 +1,358 @@
+/* App Topbar (inside the content area, admin-style) */
+.app-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    /* A sticky element needs an opaque background - otherwise content
+       scrolling underneath it visually bleeds through and overlaps it.
+       Flat solid color, matching the page background exactly (no blur/frost). */
+    background-color: #f4f4f9;
+    padding: 16px 0 12px;
+    margin: -16px 0 20px;
+}
+
+body.dark-mode .app-topbar {
+    background-color: #15181d;
+}
+
+/* Some pages set overflow-y:auto on .main-content, but the box never actually
+   grows tall enough to scroll internally - that traps position:sticky against
+   a scroll context that never scrolls. .container's overflow:hidden does the
+   same thing one level up. Let the real page (<body>) scroll instead so the
+   sticky topbar positions against the actual viewport scroll. */
+.main-content {
+    overflow-y: visible !important;
+}
+
+.container {
+    overflow: visible !important;
+}
+
+/* Flat, transparent content area - only the cards/surfaces on top have color */
+.main-content {
+    background-color: transparent !important;
+}
+
+.app-topbar-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.app-topbar-breadcrumb i {
+    font-size: 12px;
+}
+
+.app-topbar-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 2px;
+}
+
+.app-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.app-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Mobile sidebar drawer trigger - hidden on desktop, shown at the ≤768px
+   breakpoint (each page's own CSS collapses .sidebar off-canvas there). */
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid #e5e7eb;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #4b5563;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.mobile-menu-btn:hover {
+    background-color: #f9fafb;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 24, 39, 0.45);
+    z-index: 1999;
+}
+
+.sidebar-backdrop.open {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+}
+
+.navbar-dropdown {
+    position: relative;
+}
+
+.navbar-lang-btn,
+.navbar-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.navbar-lang-btn i,
+.navbar-profile-btn i {
+    font-size: 14px;
+    color: #9C6CFE;
+}
+
+.navbar-lang-btn:hover,
+.navbar-profile-btn:hover {
+    background-color: #f9fafb;
+}
+
+.navbar-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 170px;
+    background-color: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    z-index: 2001;
+}
+
+.navbar-dropdown-menu-right {
+    left: auto;
+    right: 0;
+    min-width: 240px;
+}
+
+.navbar-dropdown-menu.open {
+    display: block;
+}
+
+.navbar-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #f3f4f6;
+    color: #111827;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.navbar-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.navbar-dropdown-item:hover {
+    background-color: #f9fafb;
+}
+
+.navbar-dropdown-item img {
+    width: 18px;
+    height: 13px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.navbar-dropdown-item-danger {
+    color: #ef4444;
+}
+
+.navbar-dropdown-item-danger:hover {
+    background-color: #fef2f2;
+}
+
+.navbar-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.navbar-profile-summary i {
+    font-size: 30px;
+    color: #9C6CFE;
+    flex-shrink: 0;
+}
+
+.navbar-profile-summary p {
+    margin: 0;
+    font-size: 13px;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.navbar-profile-summary p:first-child {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.navbar-profile-summary p:last-child {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.navbar-profile-summary i.navbar-verified-badge {
+    font-size: 11px;
+    color: #d1d5db;
+    flex-shrink: 0;
+}
+
+.navbar-profile-summary i.navbar-verified-badge.is-verified {
+    color: #3b82f6;
+}
+
+.navbar-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    color: #7C4DFF;
+    flex-shrink: 0;
+}
+
+.navbar-admin-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.navbar-plan-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid #f3f4f6;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.navbar-plan-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.navbar-plan-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.navbar-plan-sub {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.navbar-plan-upgrade-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 5px;
+    border: none;
+    background-color: #f3e8ff;
+    color: #7C4DFF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.navbar-plan-upgrade-btn:hover {
+    background-color: #e9d5ff;
+}
+
+.navbar-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.navbar-avatar-small {
+    width: 18px;
+    height: 18px;
+}
+
+.navbar-avatar-large {
+    width: 30px;
+    height: 30px;
+}
+
+@media (max-width: 576px) {
+    .app-topbar {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .app-topbar-right {
+        gap: 6px;
+    }
+
+    /* Compact the language/profile buttons to icon(+avatar)-only so they stay
+       on the same line as the breadcrumb/title instead of wrapping below it. */
+    #langDropdownLabel,
+    #navbarUserName {
+        display: none;
+    }
+
+    .navbar-profile-btn > i:last-child {
+        display: none;
+    }
+
+    .navbar-lang-btn,
+    .navbar-profile-btn {
+        padding: 0 9px;
+    }
+
+    .app-topbar-title {
+        font-size: 17px;
+    }
+}

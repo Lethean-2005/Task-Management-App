@@ -3,70 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padding Task</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/setting.css">
-    <script src="js/setting.js" defer></script>
+    <title>Setting</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="css/custom-select.css?v=20260817a">
+    <link rel="stylesheet" href="css/setting.css?v=20260816l">
+    <script type="module" src="js/setting.js?v=20260817b"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="shortcut icon" href="images/logoicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <!-- Toggle Button -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i>
-        </div>
-
         <!-- Left Side Menu -->
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
-                <li><a href="dashboard.html"><i class="bi bi-house-door"></i><span class="menu-text">Dashboard</span></a></li>
-                <li><a href="project.html"><i class="bi bi-briefcase"></i><span class="menu-text">Projects</span></a></li>
-                <li><a href="calendar.html"><i class="bi bi-calendar-check"></i><span class="menu-text">Calendar</span></a></li>
-                <li><a href="categories.html"><i class="bi bi-tags"></i><span class="menu-text">Categories</span></a></li>
-                <li><a href="pending_task.html"><i class="bi bi-hourglass-split"></i><span class="menu-text">Pending Tasks</span></a></li>
-                <li><a href="analytics.html"><i class="bi bi-bar-chart-line"></i><span class="menu-text">Analytics</span></a></li>
-                <li><a href="setting.html" class="active"><i class="bi bi-gear"></i><span class="menu-text">Setting</span></a></li>
+                <li><a href="dashboard.html"><i class="ti ti-home"></i><span class="menu-text" data-i18n="nav.dashboard">Dashboard</span></a></li>
+                <li><a href="project.html"><i class="ti ti-briefcase"></i><span class="menu-text" data-i18n="nav.projects">Projects</span></a></li>
+                <li><a href="calendar.html"><i class="ti ti-calendar-check"></i><span class="menu-text" data-i18n="nav.calendar">Calendar</span></a></li>
+                <li><a href="categories.html"><i class="ti ti-tags"></i><span class="menu-text" data-i18n="nav.categories">Categories</span></a></li>
+                <li><a href="pending_task.html"><i class="ti ti-hourglass"></i><span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span></a></li>
+                <li><a href="analytics.html"><i class="ti ti-chart-bar"></i><span class="menu-text" data-i18n="nav.analytics">Analytics</span></a></li>
+                <li><a href="setting.html" class="active"><i class="ti ti-settings"></i><span class="menu-text" data-i18n="nav.settings">Setting</span></a></li>
             </ul>
         </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <div class="contain">
-                <h1>Profile</h1>
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Setting</span>
+                    </div>
+                    <h1 class="app-topbar-title" id="topbarTitle">Setting</h1>
+                </div>
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
+                            </button>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
+                        </div>
+                    </div>
 
-                <!-- Profile Picture -->
-                <div class="form-group">
-                    <label for="profilePicture">Profile Picture:</label>
-                    <img id="profileImg" class="profile-img" src="https://via.placeholder.com/100" alt="Profile Picture" />
-                    <input type="file" id="profilePicture" class="file-input" onchange="previewProfilePicture(event)" />
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-page">
+
+                <!-- Personal Information -->
+                <div class="settings-card">
+                    <h2 class="settings-card-title" data-i18n="settings.personalInfo">Personal Information</h2>
+                    <div class="settings-avatar-row">
+                        <img id="profileImg" class="settings-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e5e7eb'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%239ca3af'/%3E%3Cpath d='M18 88c0-17.7 14.3-32 32-32s32 14.3 32 32' fill='%239ca3af'/%3E%3C/svg%3E" alt="Profile picture" />
+                        <label for="profilePicture" class="settings-change-link" data-i18n="settings.change">Change</label>
+                        <input type="file" id="profilePicture" class="file-input" accept="image/*" onchange="previewProfilePicture(event)" hidden />
+                    </div>
+                    <form id="personalInfoForm" class="settings-field-grid cols-2">
+                        <div class="settings-field">
+                            <label for="profileNameInput" data-i18n="settings.name">Name</label>
+                            <input type="text" id="profileNameInput" class="settings-input" placeholder="Your name" data-i18n-placeholder="settings.namePlaceholder">
+                        </div>
+                        <div class="settings-field">
+                            <label for="profileEmailInput" data-i18n="settings.email">Email</label>
+                            <input type="email" id="profileEmailInput" class="settings-input" readonly>
+                        </div>
+                    </form>
+                    <div class="settings-card-actions">
+                        <button type="submit" form="personalInfoForm" id="personalInfoSaveBtn" class="btn-settings-save" data-i18n="settings.saveChanges">Save Changes</button>
+                    </div>
                 </div>
 
-                <!-- Profile Information -->
-                <div class="profile-info">
-                    <p><span>Name:</span> <span id="profileName">John Doe</span></p>
-                    <p><span>Email:</span> <span id="profileEmail">johndoe@example.com</span></p>
-                    <p><span>Bio:</span> <span id="profileBio">A short bio about the user.</span></p>
+                <!-- Change Password -->
+                <div class="settings-card" id="passwordCard">
+                    <h2 class="settings-card-title" data-i18n="settings.changePassword">Change Password</h2>
+                    <form id="passwordForm" class="settings-field-grid cols-3">
+                        <div class="settings-field">
+                            <label for="oldPasswordInput" data-i18n="settings.oldPassword">Old Password</label>
+                            <input type="password" id="oldPasswordInput" class="settings-input" placeholder="Enter your password" data-i18n-placeholder="settings.passwordPlaceholder" autocomplete="current-password">
+                        </div>
+                        <div class="settings-field">
+                            <label for="newPasswordInput" data-i18n="settings.newPassword">New Password</label>
+                            <input type="password" id="newPasswordInput" class="settings-input" placeholder="Enter your password" data-i18n-placeholder="settings.passwordPlaceholder" autocomplete="new-password">
+                        </div>
+                        <div class="settings-field">
+                            <label for="newPasswordAgainInput" data-i18n="settings.newPasswordAgain">New Password Again</label>
+                            <input type="password" id="newPasswordAgainInput" class="settings-input" placeholder="Enter your password" data-i18n-placeholder="settings.passwordPlaceholder" autocomplete="new-password">
+                        </div>
+                    </form>
+                    <p id="passwordHelpText" class="settings-help-text" style="display:none;"></p>
+                    <div class="settings-card-actions">
+                        <button type="submit" form="passwordForm" class="btn-settings-save" id="passwordSaveBtn" data-i18n="settings.updatePassword">Update Password</button>
+                    </div>
                 </div>
 
-                <!-- Edit Button -->
-                <button class="edit-button" onclick="editProfile()">Edit Profile</button>
-
-                <!-- Night Mode Toggle -->
-                <div class="toggle">
-                    <span>Night Mode</span>
-                    <label class="switch">
-                        <input type="checkbox" id="nightModeToggle" />
-                        <span class="slider round"></span>
-                    </label>
+                <!-- Preferences -->
+                <div class="settings-card">
+                    <h2 class="settings-card-title" data-i18n="settings.preferences">Preferences</h2>
+                    <div class="settings-field-grid cols-3">
+                        <div class="settings-field">
+                            <label for="themeSelect" data-i18n="settings.theme">Theme</label>
+                            <select id="themeSelect" class="settings-input">
+                                <option value="light" data-i18n="settings.lightMode">Light Mode</option>
+                                <option value="dark" data-i18n="settings.darkMode">Dark Mode</option>
+                            </select>
+                        </div>
+                        <div class="settings-field">
+                            <label for="languageSelect" data-i18n="settings.language">Language</label>
+                            <select id="languageSelect" class="settings-input">
+                                <option value="en">English</option>
+                                <option value="km">ភាសាខ្មែរ</option>
+                            </select>
+                        </div>
+                        <div class="settings-field">
+                            <label for="timezoneSelect" data-i18n="settings.timezone">Timezone</label>
+                            <select id="timezoneSelect" class="settings-input">
+                                <option value="" data-i18n="settings.selectTimezone">Select timezone</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Logout -->
-                <div class="logout">
-                    <button onclick="logout()">Log Out</button>
+                <!-- Connected Accounts + Devices -->
+                <div class="settings-row-2col">
+                    <div class="settings-card">
+                        <h2 class="settings-card-title" data-i18n="settings.connectedAccounts">Connected Accounts</h2>
+                        <div id="connectedAccountsList" class="settings-list"></div>
+                    </div>
+                    <div class="settings-card">
+                        <h2 class="settings-card-title" data-i18n="settings.devices">Devices</h2>
+                        <div id="deviceList" class="settings-list"></div>
+                    </div>
+                </div>
+
+                <div class="settings-card-actions settings-logout-row">
+                    <button type="button" class="btn-settings-logout" onclick="logout()" data-i18n="settings.logOut">Log Out</button>
                 </div>
             </div>
         </div>

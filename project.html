@@ -7,88 +7,190 @@
     <link rel="stylesheet" href="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.min.css">
     <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
-    <link href="css/project.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link href="css/custom-select.css?v=20260816l" rel="stylesheet">
+    <link href="css/invite-modal.css?v=20260816l" rel="stylesheet">
+    <link href="css/project.css?v=20260816l" rel="stylesheet">
+    <script type="module" src="js/auth-guard.js?v=20260816l"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i> 
-        </div>
-
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
                 <li>
                     <a href="dashboard.html" >
-                        <i class="bi bi-house-door"></i> 
-                        <span class="menu-text">Dashboard</span>
+                        <i class="ti ti-home"></i> 
+                        <span class="menu-text" data-i18n="nav.dashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="project.html"class="active">
-                        <i class="bi bi-briefcase"></i> 
-                        <span class="menu-text">Projects</span>
+                        <i class="ti ti-briefcase"></i> 
+                        <span class="menu-text" data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="calendar.html">
-                        <i class="bi bi-calendar-check"></i> 
-                        <span class="menu-text">Calendar</span>
+                        <i class="ti ti-calendar-check"></i> 
+                        <span class="menu-text" data-i18n="nav.calendar">Calendar</span>
                     </a>
                 </li>
                 <li>
                     <a href="categories.html">
-                        <i class="bi bi-tags"></i> 
-                        <span class="menu-text">Categories</span>
+                        <i class="ti ti-tags"></i> 
+                        <span class="menu-text" data-i18n="nav.categories">Categories</span>
                     </a>
                 </li>
                 <li>
                     <a href="pending_task.html">
-                        <i class="bi bi-hourglass-split"></i> 
-                        <span class="menu-text">Pending Tasks</span>
+                        <i class="ti ti-hourglass"></i> 
+                        <span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span>
                     </a>
                 </li>
                 <li>
                     <a href="analytics.html">
-                        <i class="bi bi-bar-chart-line"></i> 
-                        <span class="menu-text">Analytics</span>
+                        <i class="ti ti-chart-bar"></i> 
+                        <span class="menu-text" data-i18n="nav.analytics">Analytics</span>
                     </a>
                 </li>
                 <li>
                     <a href="setting.html">
-                        <i class="bi bi-gear"></i>
-                        <span class="menu-text">Setting</span>
+                        <i class="ti ti-settings"></i>
+                        <span class="menu-text" data-i18n="nav.settings">Setting</span>
                     </a>
                 </li>
-            </ul>
+</ul>
         </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Projects</span>
+                    </div>
+                    <h1 class="app-topbar-title" id="topbarTitle">Projects</h1>
+                </div>
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
+                            </button>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
 
             <!-- Project Section -->
             <div id="projectSection">
-                <h2>Projects</h2>
-                <p>Enjoy at work and don't forget to be on time</p>
-              
-                <button id="createProjectButton" class="btn btn-primary mb-5">Create Project</button>
-              
-                <!-- Project Creation Form -->
-                <form id="projectForm" class="mb-5" style="display: none;">
+                <div class="project-section-header">
+                    <button id="createProjectButton" class="btn-kanban-add"><i class="ti ti-plus"></i> <span data-i18n="project.createProject">Create Project</span></button>
+                </div>
+
+                <!-- Project List -->
+                <div class="row" id="projectList"></div>
+            </div>
+
+            <!-- Create Project modal -->
+            <div class="modal-overlay" id="projectModalOverlay"></div>
+            <div class="modal-card" id="projectModalCard">
+                <div class="modal-card-header">
+                    <h2 id="projectModalTitle" data-i18n="project.createProjectModal">Create Project</h2>
+                    <button type="button" id="closeProjectModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <form id="projectForm" class="modal-card-body">
                   <div class="mb-3">
-                    <input type="text" id="projectInput" class="form-control" placeholder="Enter a project name" required>
+                    <input type="text" id="projectInput" class="form-control" placeholder="Enter a project name" data-i18n-placeholder="project.projectNamePlaceholder" required>
                   </div>
                   <div class="mb-3">
-                    <textarea id="projectDescription" class="form-control" placeholder="Write a description about your project..." rows="3"></textarea>
+                    <textarea id="projectDescription" class="form-control" placeholder="Write a description about your project..." data-i18n-placeholder="project.descriptionPlaceholder" rows="3"></textarea>
                   </div>
                   <div class="mb-3">
-                    <label for="projectCategory" class="form-label">Category</label>
+                    <label for="projectCategory" class="form-label" data-i18n="project.category">Category</label>
                     <select id="projectCategory" class="form-select" required>
                       <option value="Personal">Personal</option>
                       <option value="Work">Work</option>
@@ -97,7 +199,7 @@
                     </select>
                   </div>
                   <div class="mb-3">
-                    <label for="projectStatus" class="form-label">Status</label>
+                    <label for="projectStatus" class="form-label" data-i18n="project.status">Status</label>
                     <select id="projectStatus" class="form-select" required>
                       <option value="Not Started">Not Started</option>
                       <option value="In Progress">In Progress</option>
@@ -105,84 +207,271 @@
                     </select>
                   </div>
                   <div class="mb-3">
-                    <label for="projectDueDate" class="form-label">Due Date</label>
+                    <label for="projectDueDate" class="form-label" data-i18n="project.dueDate">Due Date</label>
                     <input type="date" id="projectDueDate" class="form-control" required>
                   </div>
                   <div class="mb-3">
-                    <label for="projectPriority" class="form-label">Priority</label>
+                    <label for="projectPriority" class="form-label" data-i18n="project.priority">Priority</label>
                     <select id="projectPriority" class="form-select" required>
                       <option value="Low">Low</option>
                       <option value="Medium">Medium</option>
                       <option value="High">High</option>
                     </select>
                   </div>
-                  <button type="submit" class="btn btn-success">Save Project</button>
-                  <button type="button" id="cancelProjectForm" class="btn btn-secondary">Cancel</button>
+                  <div class="modal-card-actions">
+                      <button type="button" id="cancelProjectForm" class="btn-modal-secondary" data-i18n="project.cancel">Cancel</button>
+                      <button type="submit" class="btn-modal-primary" id="projectModalSubmitBtn" data-i18n="project.saveProject">Save Project</button>
+                  </div>
                 </form>
-              
-                <!-- Project List -->
-                <div class="row" id="projectList"></div>
             </div>
 
-            <!-- Task Section -->
-            <div id="taskSection" style="display: none;">
-                <h2>Tasks for <span id="selectedProjectName"></span></h2>
+            <!-- Invite Members modal -->
+            <div class="modal-overlay" id="inviteModalOverlay"></div>
+            <div class="modal-card invite-modal-card" id="inviteModalCard">
+                <div class="modal-card-header">
+                    <div class="invite-modal-heading">
+                        <span class="invite-modal-icon"><i class="ti ti-user-plus"></i></span>
+                        <div>
+                            <h2 data-i18n="project.inviteToProject">Invite to Project</h2>
+                            <p class="invite-modal-subtitle" data-i18n="project.inviteSubtitle">Collaborate with members on this project.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="closeInviteModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <div class="modal-card-body invite-modal-body">
+                    <form id="inviteMemberForm">
+                        <label class="invite-form-label"><span data-i18n="project.inviteMembers">Invite Members</span> <i class="ti ti-info-circle" title="Invite teammates by email"></i></label>
+                        <div class="invite-form-controls">
+                            <input type="email" id="inviteEmailInput" placeholder="Email address..." data-i18n-placeholder="project.emailPlaceholder" required>
+                            <select id="invitePermissionSelect">
+                                <option value="Can view">Can view</option>
+                                <option value="Can edit">Can edit</option>
+                                <option value="Can manage">Can manage</option>
+                            </select>
+                            <button type="submit" class="invite-send-btn" data-i18n="project.invite">Invite</button>
+                        </div>
+                    </form>
 
-                <button id="toggleTaskFormButton" class="btn btn-primary mb-3">Add Task</button>
+                    <div class="invite-members-section">
+                        <div class="invite-members-heading" data-i18n="project.membersWithAccess">Members with access</div>
+                        <div id="inviteMembersList" class="invite-members-list"></div>
+                    </div>
+                </div>
+            </div>
 
-                <!-- Task Form -->
-                <form id="taskForm" class="mb-3" style="display: none;">
+            <!-- Edit Member modal -->
+            <div class="modal-overlay" id="editMemberModalOverlay"></div>
+            <div class="modal-card" id="editMemberModalCard">
+                <div class="modal-card-header">
+                    <h2 data-i18n="project.editMember">Edit Member</h2>
+                    <button type="button" id="closeEditMemberModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <form id="editMemberForm" class="modal-card-body">
                     <div class="mb-3">
-                        <input type="text" id="taskInput" class="form-control" placeholder="Enter a task" required>
+                        <label for="editMemberNameInput" class="form-label" data-i18n="project.displayName">Display name</label>
+                        <input type="text" id="editMemberNameInput" class="form-control" placeholder="Enter a display name" required>
                     </div>
-                    <div class="mb-3">
-                        <select id="categoryInput" class="form-select">
-                            <option value="Todo">Todo</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Stuck">Stuck</option>
-                            <option value="Complete">Complete</option>
-                        </select>
+                    <div class="modal-card-actions">
+                        <button type="button" id="cancelEditMemberForm" class="btn-modal-secondary" data-i18n="project.cancel">Cancel</button>
+                        <button type="submit" class="btn-modal-primary" data-i18n="project.save">Save</button>
                     </div>
-                    <div class="mb-3">
-                        <select id="priorityInput" class="form-select">
-                            <option value="High">High</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Low">Low</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <input type="date" id="dueDateInput" class="form-control">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Save Task</button>
-                    <button type="button" id="cancelTaskForm" class="btn btn-secondary">Cancel</button>
                 </form>
+            </div>
 
-                <!-- Search Box -->
-                <div class="search-box">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search tasks...">
+            <!-- Task Section (Kanban board) -->
+            <div id="taskSection" style="display: none;">
+                <div class="kanban-header">
+                    <div class="kanban-breadcrumb">
+                        <button type="button" id="backToProjects" class="kanban-back-btn" title="Back to projects" data-i18n-title="project.backToProjects">
+                            <i class="ti ti-arrow-left"></i>
+                        </button>
+                        <span data-i18n="project.myPages">My Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="selectedProjectCrumb">Project</span>
+                    </div>
+                    <div class="kanban-title-row">
+                        <div class="kanban-title-icon" id="kanbanProjectIcon">P</div>
+                        <h1 id="selectedProjectName">Project</h1>
+                    </div>
+                    <div class="kanban-tabs">
+                        <button type="button" class="kanban-tab active"><i class="ti ti-layout-kanban"></i> <span data-i18n="project.kanban">Kanban</span></button>
+                        <button type="button" class="kanban-tab"><i class="ti ti-table"></i> <span data-i18n="project.table">Table</span></button>
+                        <button type="button" class="kanban-tab"><i class="ti ti-list"></i> <span data-i18n="project.list">List</span></button>
+                        <button type="button" class="kanban-tab"><i class="ti ti-clock"></i> <span data-i18n="project.timeline">Timeline</span></button>
+                        <div class="kanban-tabs-spacer"></div>
+                        <div class="kanban-search">
+                            <i class="ti ti-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search tasks..." data-i18n-placeholder="project.searchTasks">
+                        </div>
+                        <button type="button" id="toggleTaskFormButton" class="btn-kanban-add">
+                            <i class="ti ti-plus"></i> <span data-i18n="project.addTask">Add Task</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Task List by Category -->
-                <div class="row">
-                    <div class="col-md-3 category-column">
-                        <h4>Todo</h4>
-                        <div id="todoList" class="list-group"></div>
+                <!-- Add Task modal -->
+                <div class="modal-overlay" id="taskModalOverlay"></div>
+                <div class="modal-card" id="taskModalCard">
+                    <div class="modal-card-header">
+                        <h2 data-i18n="project.addTask">Add Task</h2>
+                        <button type="button" id="closeTaskModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
                     </div>
-                    <div class="col-md-3 category-column">
-                        <h4>In Progress</h4>
-                        <div id="inProgressList" class="list-group"></div>
-                    </div>
-                    <div class="col-md-3 category-column">
-                        <h4>Stuck</h4>
-                        <div id="stuckList" class="list-group"></div>
-                    </div>
-                    <div class="col-md-3 category-column">
-                        <h4>Complete</h4>
-                        <div id="completeList" class="list-group"></div>
-                    </div>
+                    <form id="taskForm" class="modal-card-body">
+                        <div class="mb-3">
+                            <input type="text" id="taskInput" class="form-control" placeholder="Enter a task" data-i18n-placeholder="project.taskPlaceholder" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea id="taskDescriptionInput" class="form-control" placeholder="Description (optional)" data-i18n-placeholder="project.descOptional" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoryInput" class="form-label" data-i18n="project.status">Status</label>
+                            <select id="categoryInput" class="form-select">
+                                <option value="Todo">Todo</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Stuck">Stuck</option>
+                                <option value="Complete">Complete</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="priorityInput" class="form-label" data-i18n="project.priority">Priority</label>
+                            <select id="priorityInput" class="form-select">
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dueDateInput" class="form-label" data-i18n="project.dueDate">Due Date</label>
+                            <input type="date" id="dueDateInput" class="form-control">
+                        </div>
+                        <div class="modal-card-actions">
+                            <button type="button" id="cancelTaskForm" class="btn-modal-secondary" data-i18n="project.cancel">Cancel</button>
+                            <button type="submit" class="btn-modal-primary" data-i18n="project.saveTask">Save Task</button>
+                        </div>
+                    </form>
                 </div>
 
-                <button id="backToProjects" class="btn btn-secondary mt-3">Back to Projects</button>
+                <!-- Kanban board -->
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span class="kanban-col-dot dot-todo"></span>
+                            <span class="kanban-col-title" data-i18n="project.todo">To-do</span>
+                            <span class="kanban-col-count" id="todoCount">0</span>
+                            <button type="button" class="kanban-col-add" data-category="Todo" title="Add task" data-i18n-title="project.addTaskIcon"><i class="ti ti-plus"></i></button>
+                        </div>
+                        <div id="todoList" class="kanban-col-body"></div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span class="kanban-col-dot dot-progress"></span>
+                            <span class="kanban-col-title" data-i18n="project.onProgress">On Progress</span>
+                            <span class="kanban-col-count" id="inProgressCount">0</span>
+                            <button type="button" class="kanban-col-add" data-category="In Progress" title="Add task" data-i18n-title="project.addTaskIcon"><i class="ti ti-plus"></i></button>
+                        </div>
+                        <div id="inProgressList" class="kanban-col-body"></div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span class="kanban-col-dot dot-stuck"></span>
+                            <span class="kanban-col-title" data-i18n="project.stuck">Stuck</span>
+                            <span class="kanban-col-count" id="stuckCount">0</span>
+                            <button type="button" class="kanban-col-add" data-category="Stuck" title="Add task" data-i18n-title="project.addTaskIcon"><i class="ti ti-plus"></i></button>
+                        </div>
+                        <div id="stuckList" class="kanban-col-body"></div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span class="kanban-col-dot dot-complete"></span>
+                            <span class="kanban-col-title" data-i18n="project.complete">Complete</span>
+                            <span class="kanban-col-count" id="completeCount">0</span>
+                            <button type="button" class="kanban-col-add" data-category="Complete" title="Add task" data-i18n-title="project.addTaskIcon"><i class="ti ti-plus"></i></button>
+                        </div>
+                        <div id="completeList" class="kanban-col-body"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Detail Panel -->
+    <div class="task-detail-overlay" id="taskDetailOverlay"></div>
+    <div class="task-detail-panel" id="taskDetailPanel">
+        <div class="task-detail-header">
+            <div class="task-detail-breadcrumb">
+                <i class="ti ti-arrows-diagonal"></i>
+                <span id="detailProjectName">Project</span>
+                <span>/</span>
+                <span id="detailCategoryName">To-do</span>
+            </div>
+            <div class="task-detail-header-actions">
+                <button type="button" id="taskDetailDeleteBtn" title="Delete task" data-i18n-title="project.deleteTask"><i class="ti ti-trash"></i></button>
+                <button type="button" id="taskDetailCloseBtn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+            </div>
+        </div>
+        <div class="task-detail-body">
+            <input type="text" id="detailTaskName" class="task-detail-title-input" placeholder="Task name" data-i18n-placeholder="project.taskNamePlaceholder">
+
+            <div class="task-detail-field">
+                <div class="task-detail-field-label"><i class="ti ti-circle-dot"></i> <span data-i18n="project.status">Status</span></div>
+                <select id="detailStatusSelect" class="task-detail-select">
+                    <option value="Todo">To-do</option>
+                    <option value="In Progress">On Progress</option>
+                    <option value="Stuck">Stuck</option>
+                    <option value="Complete">Complete</option>
+                </select>
+            </div>
+            <div class="task-detail-field">
+                <div class="task-detail-field-label"><i class="ti ti-calendar"></i> <span data-i18n="project.dueDateField">Due date</span></div>
+                <input type="date" id="detailDueDateInput" class="task-detail-select">
+            </div>
+            <div class="task-detail-field">
+                <div class="task-detail-field-label"><i class="ti ti-flag"></i> <span data-i18n="project.priority">Priority</span></div>
+                <select id="detailPrioritySelect" class="task-detail-select">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+            <div class="task-detail-field">
+                <div class="task-detail-field-label"><i class="ti ti-user-circle"></i> <span data-i18n="project.assignee">Assignee</span></div>
+                <div class="task-detail-field-value">
+                    <span class="task-avatar-chip" id="detailAssigneeChip"><i class="ti ti-user-circle"></i><span id="detailAssigneeName">You</span></span>
+                </div>
+            </div>
+
+            <div class="task-detail-section">
+                <div class="task-detail-section-label"><i class="ti ti-align-left"></i> Description</div>
+                <textarea id="detailDescription" class="task-detail-textarea" placeholder="Add a description..." rows="3"></textarea>
+            </div>
+
+            <div class="task-detail-section">
+                <div class="task-detail-section-label"><i class="ti ti-paperclip"></i> Attachments</div>
+                <p class="task-detail-empty">No attachments</p>
+            </div>
+
+            <div class="task-detail-tabs">
+                <button type="button" class="task-detail-tab active" data-tab="subtasks">Subtasks</button>
+                <button type="button" class="task-detail-tab" data-tab="comments">Comments</button>
+                <button type="button" class="task-detail-tab" data-tab="activities">Activities</button>
+            </div>
+
+            <div class="task-detail-tab-panel" id="subtasksPanel">
+                <div class="subtasks-header">
+                    <span>Checklist</span>
+                    <span id="subtasksProgressLabel">0/0</span>
+                </div>
+                <div id="subtasksList"></div>
+                <div class="subtask-add-row">
+                    <input type="text" id="newSubtaskInput" placeholder="Add a subtask...">
+                    <button type="button" id="addSubtaskBtn"><i class="ti ti-plus"></i></button>
+                </div>
+            </div>
+            <div class="task-detail-tab-panel" id="commentsPanel" style="display:none;">
+                <p class="task-detail-empty">No comments yet.</p>
+            </div>
+            <div class="task-detail-tab-panel" id="activitiesPanel" style="display:none;">
+                <p class="task-detail-empty">No activity yet.</p>
             </div>
         </div>
     </div>
@@ -191,6 +480,6 @@
     <script src="https://cdn.jsdelivr.net/npm/notifyjs/dist/notify.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moment"></script>
-    <script type="module" src="js/project.js"></script>
+    <script type="module" src="js/project.js?v=20260816l"></script>
 </body>
 </html>

@@ -1,3 +1,8 @@
+import { db, auth } from "./firebase-config.js";
+import { ref, get } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+import { t } from "./i18n.js";
+
 const menuToggle = document.getElementById('menuToggle');
 const sidebar = document.getElementById('sidebar');
 const mainContent = document.getElementById('mainContent');
@@ -8,21 +13,14 @@ menuToggle.addEventListener('click', () => {
     sidebar.classList.toggle('collapsed');
     mainContent.classList.toggle('expanded');
 
-    // Adjust mainContent width dynamically
-    if (sidebar.classList.contains('collapsed')) {
-        mainContent.style.width = `calc(100% - 80px)`; 
-    } else {
-        mainContent.style.width = `calc(100% - 250px)`; 
-    }
-
     // Toggle the icon between list and x (using bi-list and bi-x)
     const icon = menuToggle.querySelector('i');
     if (sidebar.classList.contains('collapsed')) {
-        icon.classList.remove('bi-list');
-        icon.classList.add('bi-x');
+        icon.classList.remove('ti-menu-2');
+        icon.classList.add('ti-x');
     } else {
-        icon.classList.remove('bi-x');
-        icon.classList.add('bi-list');
+        icon.classList.remove('ti-x');
+        icon.classList.add('ti-menu-2');
     }
 });
 
@@ -34,169 +32,226 @@ menuItems.forEach(item => {
     });
 });
 
-// Auto change images
-document.addEventListener("DOMContentLoaded", () => {
-    const images = [
-        "images/dashbord-images/book-image.png",
-        "images/dashbord-images/book1.png",
-        "images/dashbord-images/book2.png"
-    ];
-    let currentIndex = 0;
-
-    const imageElement = document.getElementById("imageSlider");
-
-    imageElement.style.width = "200px";
-    imageElement.style.height = "auto";
-    imageElement.style.objectFit = "cover";
-
-    images.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-
-    setInterval(() => {
-        currentIndex = (currentIndex + 1) % images.length;
-        imageElement.src = images[currentIndex];
-    }, 3000);
+// Welcome heading: use the signed-in user's first name
+onAuthStateChanged(auth, (user) => {
+    const heading = document.getElementById('welcomeHeading');
+    if (!heading || !user) return;
+    const firstName = (user.displayName || '').trim().split(' ')[0];
+    heading.textContent = `${t('dashboard.welcome')}${firstName ? ' ' + firstName : ''}..!`;
 });
 
-// Project status filter
-document.getElementById('filterStatus').addEventListener('change', function () {
-    const filterValue = this.value.toLowerCase();
-    const rows = document.querySelectorAll('.table-data tbody tr');
+// Map a task's category to one of the 4 dashboard board columns
+function boardColumnForCategory(category) {
+    const c = (category || '').toLowerCase();
+    if (c === 'in progress') return 'pending';
+    if (c === 'complete') return 'completed';
+    if (c === 'stuck') return 'underreview';
+    return 'notstarted';
+}
 
-    rows.forEach(row => {
-        const status = row.cells[2].textContent.trim().toLowerCase(); 
-        if (filterValue === '' || status === filterValue) {
-            row.style.display = ''; 
+const COLUMN_META = {
+    notstarted: { titleKey: 'dashboard.notStarted', dot: 'dot-notstarted' },
+    pending: { titleKey: 'dashboard.pending', dot: 'dot-pending' },
+    completed: { titleKey: 'dashboard.completed', dot: 'dot-completed' },
+    underreview: { titleKey: 'dashboard.underReview', dot: 'dot-underreview' },
+};
+
+function priorityClass(priority) {
+    const p = (priority || '').toLowerCase();
+    if (p === 'high') return 'priority-high';
+    if (p === 'medium') return 'priority-medium';
+    if (p === 'low') return 'priority-low';
+    return '';
+}
+
+function isOverdue(dueDate) {
+    if (!dueDate) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(dueDate);
+    due.setHours(0, 0, 0, 0);
+    return due < today;
+}
+
+function formatDueDate(dueDate) {
+    if (!dueDate) return 'No due date';
+    const due = new Date(dueDate);
+    return due.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+// Short deterministic ticket tag from a project name, e.g. "Launch Marketing Site" -> "LMS"
+function projectTag(projectName) {
+    const initials = (projectName || 'GEN')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((w) => w[0])
+        .join('')
+        .toUpperCase();
+    return (initials || 'GEN').slice(0, 3);
+}
+
+let allTasks = [];
+let tagCounters = {};
+
+function renderCard(task) {
+    tagCounters[task.projectId] = (tagCounters[task.projectId] || 0) + 1;
+    const tag = `${projectTag(task.projectName)}-${tagCounters[task.projectId]}`;
+    const initial = (task.projectName || '?').trim().charAt(0).toUpperCase() || '?';
+    const subtaskCount = task.subtasks ? Object.keys(task.subtasks).length : 0;
+    const subtaskDone = task.subtasks ? Object.values(task.subtasks).filter((s) => s.done).length : 0;
+    const overdue = isOverdue(task.dueDate) && boardColumnForCategory(task.category) !== 'completed';
+
+    const card = document.createElement('a');
+    card.className = 'kanban-card';
+    card.href = `project.html?viewProject=${task.projectId}`;
+    card.innerHTML = `
+        <div class="kanban-card-top">
+            <span class="kanban-card-tag">${tag}</span>
+            <span class="kanban-card-priority ${priorityClass(task.priority)}"><span class="dot"></span>${task.priority || 'Medium'}</span>
+        </div>
+        <div class="kanban-card-title">${task.name}</div>
+        <div class="kanban-card-project">${task.projectName}</div>
+        <div class="kanban-card-bottom">
+            <div class="kanban-card-avatar">${initial}</div>
+            ${subtaskCount > 0 ? `<span class="kanban-card-subtasks"><i class="ti ti-checklist"></i> ${subtaskDone}/${subtaskCount}</span>` : ''}
+            <span class="kanban-card-due${overdue ? ' overdue' : ''}"><i class="ti ti-calendar"></i> ${formatDueDate(task.dueDate)}</span>
+        </div>
+    `;
+    return card;
+}
+
+function renderBoard() {
+    const board = document.getElementById('dashKanbanBoard');
+    if (!board) return;
+
+    const searchTerm = (document.getElementById('dashSearchInput')?.value || '').trim().toLowerCase();
+    const priorityFilter = document.getElementById('dashPriorityFilter')?.value || '';
+
+    const filtered = allTasks.filter((task) => {
+        const matchesSearch = !searchTerm ||
+            (task.name || '').toLowerCase().includes(searchTerm) ||
+            (task.projectName || '').toLowerCase().includes(searchTerm);
+        const matchesPriority = !priorityFilter || (task.priority || '').toLowerCase() === priorityFilter.toLowerCase();
+        return matchesSearch && matchesPriority;
+    });
+
+    const columns = { notstarted: [], pending: [], completed: [], underreview: [] };
+    filtered.forEach((task) => columns[boardColumnForCategory(task.category)].push(task));
+
+    board.innerHTML = '';
+    tagCounters = {};
+
+    Object.keys(COLUMN_META).forEach((key) => {
+        const meta = COLUMN_META[key];
+        const tasks = columns[key];
+
+        const col = document.createElement('div');
+        col.className = 'kanban-column';
+        col.innerHTML = `
+            <div class="kanban-column-header">
+                <span class="kanban-col-dot ${meta.dot}"></span>
+                <span class="kanban-col-title">${t(meta.titleKey)}</span>
+                <span class="kanban-col-count">${tasks.length}</span>
+            </div>
+            <div class="kanban-col-body"></div>
+        `;
+
+        const body = col.querySelector('.kanban-col-body');
+        if (tasks.length === 0) {
+            body.innerHTML = `<div class="kanban-col-empty">${t('dashboard.noTasks')}</div>`;
         } else {
-            row.style.display = 'none'; 
+            tasks.forEach((task) => body.appendChild(renderCard(task)));
         }
-    });
-});
 
-// Review Row Functionality with SweetAlert
-function reviewRow(button) {
-    const row = button.closest('tr');
-    const taskName = row.cells[1].textContent;
-
-    // Trigger SweetAlert before redirect
-    Swal.fire({
-        title: 'Are you sure?',
-        text: `You are about to review the task: ${taskName}`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Review it!',
-        cancelButtonText: 'Cancel'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Redirect to project.html with the task name or ID
-            window.location.href = `project.html?task=${encodeURIComponent(taskName)}`;
-        }
+        board.appendChild(col);
     });
 }
 
-// Store project API in Firebase
-document.addEventListener('DOMContentLoaded', () => {
-    const databaseUrl = 'https://task-management-6c572-default-rtdb.firebaseio.com/projects.json';
+// Populate stat cards from the projects + tasks already fetched
+function renderStats(projectList, taskCount, completedTaskCount) {
+    const statTotal = document.getElementById('statTotal');
+    const statInProgress = document.getElementById('statInProgress');
+    const statTasks = document.getElementById('statTasks');
+    const statCompletionRate = document.getElementById('statCompletionRate');
 
-    fetch(databaseUrl)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Network response was not ok: ${response.statusText}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            const projectsContainer = document.getElementById('projectsContainer');
-            if (!data || Object.keys(data).length === 0) {
-                console.warn('No projects found in the Firebase database.');
-                return;
-            }
-
-            for (let projectId in data) {
-                if (data.hasOwnProperty(projectId)) {
-                    const project = data[projectId];
-
-                    const projectCard = document.createElement('div');
-                    projectCard.classList.add('project-card');
-
-                    projectCard.innerHTML = `
-                        <div class="project-title">${project.name || 'NO title'}</div>
-                        <p class="project-info">${project.description || 'No description provided.'}</p>
-                        <p class="project-info">Category: ${project.category || 'Not specified'}</p>
-                        <p class="project-info">Status: ${project.status || 'Not Started'}</p>
-                        <p class="project-info">Due Date: ${project.dueDate || 'TBD'}</p>
-                        <p class="project-info">Priority: ${project.priority || 'TBD'}</p>
-                        <div class="project-actions">
-                            <button class="btn btn-review" onclick="reviewTask('${projectId}')">Review Task</button>
-                            <button class="btn btn-delete" onclick="confirmDelete('${projectId}', this)">Delete Task</button>
-                        </div>
-                    `;
-
-                    projectsContainer.appendChild(projectCard);
-                }
-            }
-        })
-        .catch(error => {
-            console.error('Error fetching data:', error);
-        });
-});
-
-// Function to review the task with SweetAlert
-function reviewTask(projectId) {
-    Swal.fire({
-        title: 'Are you sure?',
-        text: `You are about to review the task with ID: ${projectId}`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Review it!',
-        cancelButtonText: 'Cancel'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Redirect to project.html with the project ID
-            window.location.href = `project.html?projectId=${projectId}`;
-        }
-    });
-}
-
-// Function to show SweetAlert before deleting task
-function confirmDelete(projectId, button) {
-    Swal.fire({
-        title: 'Are you sure?',
-        text: 'You will not be able to recover this task!',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, delete it!',
-        cancelButtonText: 'Cancel'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Proceed with task deletion
-            deleteTask(projectId, button);
-        }
-    });
-}
-
-// Function to delete the task from Firebase and DOM
-function deleteTask(projectId, button) {
-    const projectCard = button.closest('.project-card');
-    
-    if (projectCard) {
-        const databaseUrl = `https://task-management-6c572-default-rtdb.firebaseio.com/projects/${projectId}.json`;
-
-        fetch(databaseUrl, {
-            method: 'DELETE',
-        })
-        .then(response => {
-            if (response.ok) {
-                console.log(`Project ${projectId} deleted from Firebase.`);
-                projectCard.remove();
-            } else {
-                console.error('Failed to delete the project from Firebase.');
-            }
-        })
-        .catch(error => {
-            console.error('Error deleting project from Firebase:', error);
-        });
+    if (statTotal) statTotal.textContent = String(projectList.length);
+    if (statInProgress) {
+        statInProgress.textContent = String(
+            projectList.filter((p) => (p.status || '').toLowerCase() === 'in progress').length
+        );
+    }
+    if (statTasks) statTasks.textContent = String(taskCount);
+    if (statCompletionRate) {
+        const rate = taskCount > 0 ? Math.round((completedTaskCount / taskCount) * 100) : 0;
+        statCompletionRate.textContent = `${rate}%`;
     }
 }
+
+// Load all projects, then all tasks within each project, to build the dashboard
+async function loadDashboardData() {
+    const board = document.getElementById('dashKanbanBoard');
+    try {
+        const projectsSnap = await get(ref(db, 'projects'));
+        if (!projectsSnap.exists()) {
+            renderStats([], 0, 0);
+            if (board) board.innerHTML = '';
+            renderBoard();
+            return;
+        }
+
+        const projectsData = projectsSnap.val();
+        const projectList = Object.entries(projectsData).map(([id, project]) => ({ id, ...project }));
+
+        const taskFetches = projectList.map((project) =>
+            get(ref(db, `projects/${project.id}/tasks`)).then((snap) => {
+                if (!snap.exists()) return [];
+                const tasksData = snap.val();
+                return Object.entries(tasksData).map(([taskId, task]) => ({
+                    id: taskId,
+                    projectId: project.id,
+                    projectName: project.name || 'Untitled project',
+                    ...task,
+                }));
+            })
+        );
+
+        const taskLists = await Promise.all(taskFetches);
+        allTasks = taskLists.flat();
+
+        const completedCount = allTasks.filter((t) => (t.category || '').toLowerCase() === 'complete').length;
+        renderStats(projectList, allTasks.length, completedCount);
+        renderBoard();
+    } catch (error) {
+        console.error('Error loading dashboard data:', error);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadDashboardData();
+
+    document.getElementById('dashSearchInput')?.addEventListener('input', renderBoard);
+    document.getElementById('dashPriorityFilter')?.addEventListener('change', renderBoard);
+    document.addEventListener('languagechange', renderBoard);
+
+    // View tab switching
+    const viewTabs = document.querySelectorAll('.dash-view-tab[data-view]');
+    const panels = {
+        kanban: document.getElementById('dashKanbanView'),
+        timeline: document.getElementById('dashTimelineView'),
+        spreadsheet: document.getElementById('dashSpreadsheetView'),
+    };
+    viewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            viewTabs.forEach((t) => t.classList.remove('active'));
+            tab.classList.add('active');
+            const view = tab.dataset.view;
+            Object.entries(panels).forEach(([key, panel]) => {
+                if (panel) panel.style.display = key === view ? '' : 'none';
+            });
+        });
+    });
+
+    document.getElementById('calendarViewTab')?.addEventListener('click', () => {
+        window.location.href = 'calendar.html';
+    });
+});

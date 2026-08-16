@@ -4,157 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/dashbord.css">
-    <script src="js/dashbord.js" defer></script>
-    <link rel="shortcut icon" href="images/logoicon.png" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="css/dashbord.css?v=20260816l">
+    <script type="module" src="js/auth-guard.js?v=20260816l"></script>
+    <script type="module" src="js/dashbord.js?v=20260816m"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <!-- Toggle Button -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i> <!-- Updated to use Bootstrap icon (bi-list for burger icon) -->
-        </div>
-
         <!-- Left Side Menu -->
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
                 <li>
                     <a href="dashboard.html" class="active">
-                        <i class="bi bi-house-door"></i> <!-- Updated to use Bootstrap icon (bi-house-door for dashboard) -->
-                        <span class="menu-text">Dashboard</span>
+                        <i class="ti ti-home"></i> <!-- Updated to use Bootstrap icon (bi-house-door for dashboard) -->
+                        <span class="menu-text" data-i18n="nav.dashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="project.html">
-                        <i class="bi bi-briefcase"></i> <!-- Updated to use Bootstrap icon (bi-briefcase for projects) -->
-                        <span class="menu-text">Projects</span>
+                        <i class="ti ti-briefcase"></i> <!-- Updated to use Bootstrap icon (bi-briefcase for projects) -->
+                        <span class="menu-text" data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="calendar.html">
-                        <i class="bi bi-calendar-check"></i> <!-- Updated to use Bootstrap icon (bi-calendar-check for calendar) -->
-                        <span class="menu-text">Calendar</span>
+                        <i class="ti ti-calendar-check"></i> <!-- Updated to use Bootstrap icon (bi-calendar-check for calendar) -->
+                        <span class="menu-text" data-i18n="nav.calendar">Calendar</span>
                     </a>
                 </li>
                 <li>
                     <a href="categories.html">
-                        <i class="bi bi-tags"></i> <!-- Updated to use Bootstrap icon (bi-tags for categories) -->
-                        <span class="menu-text">Categories</span>
+                        <i class="ti ti-tags"></i> <!-- Updated to use Bootstrap icon (bi-tags for categories) -->
+                        <span class="menu-text" data-i18n="nav.categories">Categories</span>
                     </a>
                 </li>
                 <li>
                     <a href="pending_task.html">
-                        <i class="bi bi-hourglass-split"></i> <!-- Updated to use Bootstrap icon (bi-hourglass-split for pending tasks) -->
-                        <span class="menu-text">Pending Tasks</span>
+                        <i class="ti ti-hourglass"></i> <!-- Updated to use Bootstrap icon (bi-hourglass-split for pending tasks) -->
+                        <span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span>
                     </a>
                 </li>
                 <li>
                     <a href="analytics.html">
-                        <i class="bi bi-bar-chart-line"></i> <!-- Updated to use Bootstrap icon (bi-bar-chart-line for analytics) -->
-                        <span class="menu-text">Analytics</span>
+                        <i class="ti ti-chart-bar"></i> <!-- Updated to use Bootstrap icon (bi-bar-chart-line for analytics) -->
+                        <span class="menu-text" data-i18n="nav.analytics">Analytics</span>
                     </a>
                 </li>
                 <li>
                     <a href="setting.html">
-                        <i class="bi bi-gear"></i>
-                        <span class="menu-text">Setting</span>
+                        <i class="ti ti-settings"></i>
+                        <span class="menu-text" data-i18n="nav.settings">Setting</span>
                     </a>
                 </li>
-            </ul>
+</ul>
         </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <div class="welcome">
-                <div class="heading">
-                    <h1>Welcome To Skill Task</h1>
-                    <p>You've completed 80% of your tasks this week. Keep up the great work and track your progress!</p>
-                    <button>Go Back To The Lessons</button>
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Dashboard</span>
+                    </div>
+                    <h1 class="app-topbar-title" id="topbarTitle">Dashboard</h1>
                 </div>
-                <div class="images">
-                    <img id="imageSlider" src="images/dashbord-images/book-image.png" alt="Slider Image">
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
+                            </button>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Dynamic Project Card -->
-            <div class="card">
-                <div class="projects" id="projectsContainer">
-                    <!-- Dynamic project cards will be inserted here -->
+            <!-- Welcome header -->
+            <div class="dash-welcome">
+                <h1 id="welcomeHeading">Welcome Back..!</h1>
+                <p data-i18n="dashboard.welcomeSub">Stay on top of your tasks, monitor progress, and track status.</p>
+            </div>
+
+            <!-- Promo banner -->
+            <div class="dash-promo-banner">
+                <div class="dash-promo-icon"><i class="ti ti-sparkles"></i></div>
+                <div class="dash-promo-text">
+                    <strong data-i18n="dashboard.promoTitle">The new Kanban board is now available.</strong>
+                    <span data-i18n="dashboard.promoSub">Access your projects and tasks anytime, all in one place.</span>
+                </div>
+                <a href="project.html" class="dash-promo-btn"><span data-i18n="dashboard.viewDetails">View Details</span> <i class="ti ti-arrow-right"></i></a>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon stat-icon-purple"><i class="ti ti-folder"></i></div>
+                        <a href="project.html" class="stat-card-link"><span data-i18n="dashboard.viewDetails">View Details</span> <i class="ti ti-chevron-right"></i></a>
+                    </div>
+                    <div class="stat-card-value" id="statTotal">0</div>
+                    <div class="stat-card-label" data-i18n="dashboard.statActiveProjects">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon stat-icon-blue"><i class="ti ti-progress"></i></div>
+                        <a href="project.html" class="stat-card-link"><span data-i18n="dashboard.viewDetails">View Details</span> <i class="ti ti-chevron-right"></i></a>
+                    </div>
+                    <div class="stat-card-value" id="statInProgress">0</div>
+                    <div class="stat-card-label" data-i18n="dashboard.statInProgress">In Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon stat-icon-green"><i class="ti ti-list-check"></i></div>
+                        <a href="project.html" class="stat-card-link"><span data-i18n="dashboard.viewDetails">View Details</span> <i class="ti ti-chevron-right"></i></a>
+                    </div>
+                    <div class="stat-card-value" id="statTasks">0</div>
+                    <div class="stat-card-label" data-i18n="dashboard.statTasks">Number of Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon stat-icon-red"><i class="ti ti-target-arrow"></i></div>
+                        <a href="analytics.html" class="stat-card-link"><span data-i18n="dashboard.viewDetails">View Details</span> <i class="ti ti-chevron-right"></i></a>
+                    </div>
+                    <div class="stat-card-value" id="statCompletionRate">0%</div>
+                    <div class="stat-card-label" data-i18n="dashboard.statCompletion">Target Percentage Completed</div>
                 </div>
             </div>
 
-            <div class="container-fluid">
-                <!-- Filter Dropdown -->
-                <div class="mb-3">
-                    <label for="filterStatus" class="form-label">Filter by Status:</label>
-                    <select id="filterStatus" class="form-select">
-                        <option value="">All</option>
-                        <option value="done">Done</option>
-                        <option value="in progress">In Progress</option>
-                        <option value="to do">To Do</option>
+            <!-- Board toolbar -->
+            <div class="dash-board-toolbar">
+                <div class="dash-view-tabs">
+                    <button type="button" class="dash-view-tab active" data-view="kanban"><i class="ti ti-layout-kanban"></i> <span data-i18n="dashboard.kanban">Kanban</span></button>
+                    <button type="button" class="dash-view-tab" data-view="timeline"><i class="ti ti-timeline"></i> <span data-i18n="dashboard.timeline">Timeline</span></button>
+                    <button type="button" class="dash-view-tab" data-view="spreadsheet"><i class="ti ti-table"></i> <span data-i18n="dashboard.spreadsheet">Spreadsheet</span></button>
+                    <button type="button" class="dash-view-tab" id="calendarViewTab"><i class="ti ti-calendar"></i> <span data-i18n="dashboard.calendarView">Calendar</span></button>
+                </div>
+                <div class="dash-toolbar-right">
+                    <select id="dashPriorityFilter" class="dash-filter-select">
+                        <option value="" data-i18n="dashboard.allPriorities">All Priorities</option>
+                        <option value="High" data-i18n="dashboard.priorityHigh">High</option>
+                        <option value="Medium" data-i18n="dashboard.priorityMedium">Medium</option>
+                        <option value="Low" data-i18n="dashboard.priorityLow">Low</option>
                     </select>
-                </div>
-            
-                <!-- Table -->
-                <div class="table-data">
-                    <table class="table table-bordered table-striped">
-                        <thead>
-                            <tr>
-                                <th>Designer</th>
-                                <th>Task</th>
-                                <th>Status</th>
-                                <th>Priority</th>
-                                <th>Last Update</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Lethean Seoum</td>
-                                <td>Lethean Seoum</td>
-                                <td>Done</td>
-                                <td>High</td>
-                                <td>yesterday</td>
-                                <td class="action-buttons">
-                                    <button class="btn btn-danger btn-sm" onclick="removeRow(this)">Remove</button>
-                                    <button class="btn btn-warning btn-sm" onclick="reviewRow(this)">Review</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Lynak Khat</td>
-                                <td>Lynak Khat</td>
-                                <td>In Progress</td>
-                                <td>Low</td>
-                                <td>1 hour ago</td>
-                                <td class="action-buttons">
-                                    <button class="btn btn-danger btn-sm" onclick="removeRow(this)">Remove</button>
-                                    <button class="btn btn-warning btn-sm" onclick="reviewRow(this)">Review</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>NilRothana Thep</td>
-                                <td>NilRothana Thep</td>
-                                <td>To Do</td>
-                                <td>Medium</td>
-                                <td>Jan/13/25</td>
-                                <td class="action-buttons">
-                                    <button class="btn btn-danger btn-sm" onclick="removeRow(this)">Remove</button>
-                                    <button class="btn btn-warning btn-sm" onclick="reviewRow(this)">Review</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="dash-search-box">
+                        <i class="ti ti-search"></i>
+                        <input type="text" id="dashSearchInput" placeholder="Search tasks..." data-i18n-placeholder="dashboard.searchPlaceholder">
+                    </div>
                 </div>
             </div>
-        </div>              
+
+            <div id="dashKanbanView" class="dash-view-panel">
+                <div class="kanban-board" id="dashKanbanBoard"></div>
+            </div>
+
+            <div id="dashTimelineView" class="dash-view-panel dash-view-empty" style="display:none;">
+                <i class="ti ti-timeline"></i>
+                <p data-i18n="dashboard.timelineComingSoon">Timeline view is coming soon.</p>
+            </div>
+
+            <div id="dashSpreadsheetView" class="dash-view-panel dash-view-empty" style="display:none;">
+                <i class="ti ti-table"></i>
+                <p data-i18n="dashboard.spreadsheetComingSoon">Spreadsheet view is coming soon.</p>
+            </div>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database.js"></script>
 </body>
 </html>

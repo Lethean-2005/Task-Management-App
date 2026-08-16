@@ -1,0 +1,297 @@
+/* ===== Member avatar stack ===== */
+
+.kanban-card-avatar-stack {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.kanban-card-avatar.avatar-img {
+    object-fit: cover;
+}
+
+.stack-avatar {
+    border: 2px solid #fff;
+    margin-left: -8px;
+}
+
+.stack-avatar:first-child {
+    margin-left: 0;
+}
+
+.stack-avatar-extra {
+    background-color: #e5e7eb;
+    color: #4b5563;
+    font-size: 9px;
+}
+
+body.dark-mode .stack-avatar {
+    border-color: #1c2027;
+}
+
+body.dark-mode .stack-avatar-extra {
+    background-color: #2a2f38;
+    color: #d1d5db;
+}
+
+/* ===== Invite Members modal ===== */
+
+.invite-modal-card {
+    width: 420px;
+}
+
+.invite-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.invite-modal-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.invite-modal-heading h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.invite-modal-subtitle {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 2px 0 0;
+}
+
+.invite-modal-body {
+    padding-top: 16px;
+}
+
+.invite-form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 8px;
+}
+
+.invite-form-label i {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.invite-form-controls {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.invite-form-controls input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.invite-form-controls input[type="email"]:focus {
+    outline: none;
+    border-color: #9C6CFE;
+    box-shadow: 0 0 0 3px rgba(156, 108, 254, 0.15);
+}
+
+.invite-send-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #9C6CFE;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.invite-send-btn:hover {
+    background-color: #7C4DFF;
+}
+
+.invite-members-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.invite-members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.invite-members-empty {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0;
+}
+
+.invite-member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invite-member-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #9C6CFE;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.invite-member-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.invite-member-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.invite-member-email {
+    font-size: 11px;
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.invite-member-email-status {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.invite-member-email-status.status-sent { color: #16a34a; }
+.invite-member-email-status.status-failed { color: #dc2626; }
+.invite-member-email-status.status-pending { color: #9ca3af; }
+
+.invite-member-icon-btn {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e7eb;
+    background-color: #fff;
+    color: #6b7280;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.invite-member-icon-btn:hover {
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.invite-member-icon-btn-danger:hover {
+    background-color: #fef2f2;
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+/* Compact width variant used for the permission picker in the Invite modal,
+   so it doesn't stretch full-width alongside the avatar/name/email/icons row. */
+.invite-permission-picker {
+    width: 128px;
+    flex-shrink: 0;
+}
+
+/* Member row's permission dropdown: shorter trigger, but the panel still needs
+   room for "Can manage" on one line, so its width isn't tied to the trigger. */
+.invite-member-row .invite-permission-picker {
+    width: 96px;
+}
+
+.invite-member-row .custom-select-trigger {
+    height: 26px;
+    box-sizing: border-box;
+}
+
+.invite-member-row .invite-permission-picker .custom-select-panel {
+    width: 130px !important;
+}
+
+body.dark-mode .invite-modal-icon {
+    border-color: #2a2f38;
+    color: #9ca3af;
+}
+
+body.dark-mode .invite-modal-heading h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .invite-form-controls {
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .invite-form-controls input[type="email"] {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #e5e7eb;
+}
+
+body.dark-mode .invite-members-heading {
+    color: #d1d5db;
+}
+
+body.dark-mode .invite-member-name {
+    color: #f3f4f6;
+}
+
+body.dark-mode .invite-member-icon-btn {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #9ca3af;
+}
+
+body.dark-mode .invite-member-icon-btn:hover {
+    background-color: #262b33;
+    color: #f3f4f6;
+}

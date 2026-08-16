@@ -2,13 +2,13 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
 }
 
 body {
     background-color: #f4f4f9;
     color: #333;
-    font-family: 'poppins', sans-serif;
+    font-family: 'Nunito', sans-serif;
 }
 
 .container {
@@ -20,30 +20,52 @@ body {
 
 /* Toggle Button */
 .menu-toggle {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    font-size: 24px;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    font-size: 14px;
+    color: #4b5563;
     cursor: pointer;
-    z-index: 1000;
-    color: white;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.menu-toggle:hover {
+    color: #111827;
+    background-color: #f9fafb;
 }
 
 /* Sidebar Styles */
 .sidebar {
-    width: 250px;
-    height: 100vh;
-    background-color: #2c3e50;
-    color: #fff;
-    transition: width 0.3s ease;
+    width: 256px;
+    height: calc(100vh - 32px);
+    background-color: #fff;
+    color: #111827;
+    transition: width 0.2s ease;
     position: fixed;
-    left: 0;
-    top: 0;
-    overflow: hidden; 
+    left: 16px;
+    top: 16px;
+    border-radius: 16px;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-.sidebar.collapsed {
-    width: 80px;
+@media (min-width: 769px) {
+    .sidebar.collapsed {
+        width: 76px;
+    }
+}
+
+.sidebar.collapsed .menu li a {
+    justify-content: center;
 }
 
 /* Hide logo image when sidebar is collapsed */
@@ -59,342 +81,377 @@ body {
 .sidebar .logo {
     display: flex;
     align-items: center;
-    padding: 20px 10px;
-    border-bottom: 1px solid #34495e;
+    gap: 8px;
+    padding: 8px 4px 20px;
+    justify-content: flex-start;
+}
+
+.sidebar .logo .menu-toggle {
+    margin-left: auto;
+}
+
+.sidebar.collapsed .logo {
     justify-content: center;
 }
 
+.sidebar.collapsed .logo .menu-toggle {
+    margin-left: 0;
+}
+
 .sidebar .logo img {
-    width: 50px;
-    margin-right: 0px;
-    transition: width 0.3s ease, height 0.3s ease;
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: width 0.2s ease, height 0.2s ease;
 }
 
 .sidebar .logo-text {
-    font-size: 20px;
-    /* font-weight: bold; */
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
 }
 
 .sidebar .menu {
     list-style: none;
-    padding: 20px 0;
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .sidebar .menu li {
-    margin: 10px 0;
+    margin: 6px 0;
 }
 
 .sidebar .menu li a {
     display: flex;
     align-items: center;
-    padding: 12px 20px;
-    color: #fff;
+    gap: 10px;
+    padding: 8px 12px;
+    color: #4b5563;
     text-decoration: none;
     border-radius: 8px;
-    transition: all 0.3s ease;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebar .menu li a:hover {
-    background-color: #1abc9c; 
-    padding-left: 30px;  
-    border-radius: 20px;  
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
+    background-color: #f9fafb;
+    color: #111827;
 }
 
 .sidebar .menu li a.active {
-    background-color: #1abc9c;
-    border-left: 4px solid #fff;
+    background-color: #f3f4f6;
+    color: #111827;
+    font-weight: 600;
 }
 
 .sidebar .menu li a.active:hover {
-    background-color: #1abc9c;
-    padding-left: 30px;  
-    border-radius: 20px;  
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
+    background-color: #f3f4f6;
 }
 
 .sidebar .menu li a i {
-    font-size: 20px;
-    margin-right: 10px;
+    font-size: 16px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
 }
-
 
 
 
 /* Main Content Styles */
 .main-content {
-    margin-left: 250px;
+    margin-left: 288px;
     padding: 20px;
-    width: calc(100% - 250px);
+    width: calc(100% - 288px);
     overflow-y: auto; /* Allow scrolling for main content */
 }
 
-.main-content.expanded {
-    margin-left: 80px;
-    width: calc(100% - 80px);
+@media (min-width: 769px) {
+    .main-content.expanded {
+        margin-left: 108px;
+        width: calc(100% - 108px);
+    }
 }
 
-/* Projects and Tasks Container */
-#projectsContainer {
+.main-content h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 16px;
+}
+
+/* ===== Small stat cards ===== */
+.pending-stat-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-    padding: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-/* Project Card Styles */
-.project-card {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
+.pending-stat-card {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.project-card h3 {
-    margin: 0 0 10px;
-    font-size: 20px;
-    color: #2c3e50;
-}
-
-.project-card p {
-    margin: 0 0 15px;
-    font-size: 14px;
-    color: #666;
-}
-
-.project-card .btn-review {
-    background-color: #1abc9c;
-    color: white;
-    border: none;
-    padding: 8px 16px;
+.pending-stat-icon {
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 14px;
-    transition: background 0.2s, transform 0.2s;
+    color: #fff;
+    flex-shrink: 0;
 }
 
-.project-card .btn-review:hover {
-    background-color: #16a085;
-    transform: scale(1.05);
+.pending-stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.1;
 }
 
-/* Task Card Styles */
-.task-card {
-    background: #f9f9f9;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 15px;
-    margin-top: 15px;
+.pending-stat-label {
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 600;
+    margin-top: 2px;
 }
 
-.task-card h5 {
-    margin: 0 0 10px;
+/* ===== List header ===== */
+.pending-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pending-list-header h2 {
     font-size: 16px;
-    color: #2c3e50;
+    font-weight: 700;
+    color: #111827;
 }
 
-.task-card p {
-    margin: 0 0 10px;
-    font-size: 14px;
-    color: #666;
-}
-
-.task-card h6 {
-    margin: 0 0 10px;
-    font-size: 14px;
-    color: #2c3e50;
-}
-
-.task-card ul {
-    margin: 0 0 10px;
-    padding-left: 20px;
-    list-style-type: disc;
-}
-
-.task-card ul li {
-    font-size: 12px;
-    color: #666;
-}
-
-.task-card .btn-review {
-    background-color: #3498db;
-    color: white;
-    border: none;
+/* Reuses the same search-pill look as project.html's kanban toolbar */
+.kanban-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     padding: 6px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.kanban-search input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    width: 160px;
+    font-family: inherit;
+    color: #111827;
+}
+
+/* ===== Priority pill (matches dashboard's kanban-card-priority) ===== */
+.kanban-card-priority {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.kanban-card-priority .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.kanban-card-priority.priority-high { color: #dc2626; }
+.kanban-card-priority.priority-medium { color: #d97706; }
+.kanban-card-priority.priority-low { color: #16a34a; }
+
+/* ===== Pending task grid ===== */
+.pending-task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.pending-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.pending-task-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.pending-task-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.pending-task-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pending-task-category {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.pending-task-category.cat-not-started { background-color: #f3f4f6; color: #4b5563; }
+.pending-task-category.cat-in-progress { background-color: #dbeafe; color: #1e40af; }
+.pending-task-category.cat-stuck { background-color: #fee2e2; color: #b91c1c; }
+.pending-task-category.cat-complete { background-color: #dcfce7; color: #166534; }
+
+.pending-task-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+}
+
+.pending-task-project {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #7C4DFF;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pending-task-project:hover {
+    text-decoration: underline;
+}
+
+.pending-task-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.pending-task-due {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.pending-task-due.overdue {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.pending-task-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pending-task-complete-btn,
+.pending-task-open-btn {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e7eb;
     border-radius: 6px;
+    background: #fff;
+    color: #6b7280;
     cursor: pointer;
     font-size: 12px;
-    margin-right: 8px;
-    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.task-card .btn-review:hover {
-    background-color: #2980b9;
-    transform: scale(1.05);
+.pending-task-complete-btn:hover {
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
 }
 
-.task-card .btn-remove {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12px;
-    transition: background 0.2s, transform 0.2s;
+.pending-task-open-btn:hover {
+    background-color: #f3e8ff;
+    color: #7C4DFF;
+    border-color: #ddd6fe;
 }
 
-.task-card .btn-remove:hover {
-    background-color: #c0392b;
-    transform: scale(1.05);
-}
-
-
-/* Mobile Devices (up to 480px) */
-@media (max-width: 480px) {
+/* Tablet + mobile: collapse the sidebar to an icon rail (up to 768px) */
+@media (max-width: 768px) {
     .sidebar {
-        width: 80px;
+        transform: translateX(-120%);
+        transition: transform 0.25s ease;
+        z-index: 2000;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     }
 
-    .sidebar .logo img,
-    .sidebar .logo-text,
-    .sidebar .menu-text {
-        display: none;
-    }
-
-    .sidebar .menu li a {
-        justify-content: center;
-        padding: 8px 0;
+    .sidebar.mobile-open {
+        transform: translateX(0);
     }
 
     .main-content {
-        margin-left: 80px;
-        padding: 15px;
-    }
-
-    #projectsContainer {
-        grid-template-columns: 1fr;
-        gap: 15px;
-        padding: 15px;
-    }
-
-    .project-card {
-        padding: 15px;
-    }
-
-    .project-card h3 {
-        font-size: 18px;
-    }
-
-    .project-card p {
-        font-size: 12px;
-    }
-
-    .project-card .btn-review {
-        padding: 6px 12px;
-        font-size: 12px;
-    }
-
-    .task-card {
-        padding: 10px;
-    }
-
-    .task-card h5 {
-        font-size: 14px;
-    }
-
-    .task-card p {
-        font-size: 12px;
-    }
-
-    .task-card h6 {
-        font-size: 12px;
-    }
-
-    .task-card ul li {
-        font-size: 10px;
-    }
-
-    .task-card .btn-review,
-    .task-card .btn-remove {
-        padding: 4px 8px;
-        font-size: 10px;
-    }
-}
-
-/* Tablet Devices (481px to 768px) */
-@media (min-width: 481px) and (max-width: 768px) {
-    .sidebar {
-        width: 200px;
-    }
-
-    .sidebar .logo img {
-        width: 40px;
-    }
-
-    .sidebar .logo-text {
-        font-size: 18px;
-    }
-
-    .main-content {
-        margin-left: 200px;
+        margin-left: 0;
+        width: 100%;
         padding: 20px;
     }
 
-    #projectsContainer {
+    .pending-stat-cards {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        padding: 20px;
     }
 
-    .project-card {
-        padding: 20px;
+    .pending-task-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
+}
 
-    .project-card h3 {
-        font-size: 20px;
-    }
-
-    .project-card p {
-        font-size: 14px;
-    }
-
-    .project-card .btn-review {
-        padding: 8px 16px;
-        font-size: 14px;
-    }
-
-    .task-card {
+/* Mobile: further tighten padding and drop to a single column */
+@media (max-width: 480px) {
+    .main-content {
         padding: 15px;
     }
 
-    .task-card h5 {
-        font-size: 16px;
-    }
-
-    .task-card p {
-        font-size: 14px;
-    }
-
-    .task-card h6 {
-        font-size: 14px;
-    }
-
-    .task-card ul li {
-        font-size: 12px;
-    }
-
-    .task-card .btn-review,
-    .task-card .btn-remove {
-        padding: 6px 12px;
-        font-size: 12px;
+    .pending-task-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
 

@@ -1,280 +1,156 @@
-const menuToggle = document.getElementById('menuToggle');
-const sidebar = document.getElementById('sidebar');
-const mainContent = document.getElementById('mainContent');
-const menuItems = document.querySelectorAll('.sidebar .menu li a');
+import { ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+import { db } from "./firebase-config.js";
+import { t } from "./i18n.js";
 
-// Toggle menu collapse/expand
-menuToggle.addEventListener('click', () => {
-    sidebar.classList.toggle('collapsed');
-    mainContent.classList.toggle('expanded');
-    
-    const icon = menuToggle.querySelector('i');
-    if (sidebar.classList.contains('collapsed')) {
-        icon.classList.remove('bi-list');
-        icon.classList.add('bi-x');
-    } else {
-        icon.classList.remove('bi-x');
-        icon.classList.add('bi-list');
-    }
-});
+// ===== Sidebar toggle (same pattern as every other page) =====
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const mainContent = document.getElementById("mainContent");
 
-// Add active class to clicked menu item
-menuItems.forEach(item => {
-    item.addEventListener('click', () => {
-        menuItems.forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-    });
-});
-
-// Add category functionality
-document.getElementById('add-category-btn').addEventListener('click', function () {
-    const newCategoryInput = document.getElementById('new-category');
-    const newCategory = newCategoryInput.value.trim();
-
-    if (newCategory) {
-        const categoriesList = document.getElementById('categories-list');
-        const newCategoryItem = document.createElement('li');
-        newCategoryItem.innerHTML = `
-            <span>${newCategory}</span>
-            <div class="category-actions">
-                <button class="edit-category-btn"><i class="bi bi-pencil"></i></button>
-                <button class="delete-category-btn"><i class="bi bi-trash"></i></button>
-            </div>
-        `;
-        categoriesList.appendChild(newCategoryItem);
-        newCategoryInput.value = '';
-        Swal.fire({
-            icon: 'success',
-            title: 'Category Added',
-            text: `"${newCategory}" has been added to your categories.`,
-            confirmButtonText: 'OK'
-        });
-    } else {
-        Swal.fire({
-            icon: 'error',
-            title: 'Oops...',
-            text: 'Please enter a category name.',
-            confirmButtonText: 'OK'
-        });
-    }
-});
-
-// Edit category functionality
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('edit-category-btn')) {
-        const categoryItem = event.target.closest('li');
-        const categoryText = categoryItem.querySelector('span').textContent;
-        Swal.fire({
-            title: 'Edit Category',
-            input: 'text',
-            inputValue: categoryText,
-            showCancelButton: true,
-            confirmButtonText: 'Save',
-            cancelButtonText: 'Cancel',
-        }).then((result) => {
-            if (result.isConfirmed && result.value.trim()) {
-                categoryItem.querySelector('span').textContent = result.value.trim();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Category Updated',
-                    text: 'Your category has been updated.',
-                    confirmButtonText: 'OK'
-                });
-            }
-        });
-    }
-});
-
-// Delete category functionality
-document.addEventListener('click', function (event) {
-    if (event.target.classList.contains('delete-category-btn')) {
-        const categoryItem = event.target.closest('li');
-        Swal.fire({
-            title: 'Are you sure?',
-            text: 'You will not be able to recover this category!',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes, delete it!',
-            cancelButtonText: 'No, keep it'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                categoryItem.remove();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Category Deleted',
-                    text: 'Your category has been deleted.',
-                    confirmButtonText: 'OK'
-                });
-            }
-        });
-    }
-});
-
-// Firebase Configuration
-const firebaseConfig = {
-    databaseURL: "https://task-management-f901b-default-rtdb.asia-southeast1.firebasedatabase.app/"
-};
-
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
-
-// Reference to the categories list in Firebase
-const categoriesRef = database.ref('categories/');
-
-// DOM Elements
-const categoriesList = document.getElementById('categories-list');
-const newCategoryInput = document.getElementById('new-category');
-const addCategoryBtn = document.getElementById('add-category-btn');
-
-// Load categories from Firebase on page load
-document.addEventListener('DOMContentLoaded', () => {
-    loadCategories();
-});
-
-// Function to load categories from Firebase
-function loadCategories() {
-    categoriesRef.on('value', (snapshot) => {
-        categoriesList.innerHTML = ''; // Clear the list before loading
-        const categories = snapshot.val();
-
-        if (categories) {
-            Object.keys(categories).forEach((key) => {
-                const category = categories[key];
-                addCategoryToDOM(category.name, key);
-            });
-        }
-    });
+function applyMenuState(isCollapsed) {
+  sidebar.classList.toggle("collapsed", isCollapsed);
+  mainContent.classList.toggle("expanded", isCollapsed);
+  const icon = menuToggle.querySelector("i");
+  icon.classList.toggle("ti-x", isCollapsed);
+  icon.classList.toggle("ti-menu-2", !isCollapsed);
 }
 
-// Function to add a category to the DOM
-function addCategoryToDOM(name, key) {
-    const li = document.createElement('li');
-    li.setAttribute('data-key', key); // Store Firebase key as a data attribute
-    li.innerHTML = `
-        <span>${name}</span>
-        <div class="category-actions">
-            <button class="edit-category-btn"><i class="bi bi-pencil"></i></button>
-            <button class="delete-category-btn"><i class="bi bi-trash"></i></button>
+document.addEventListener("DOMContentLoaded", () => {
+  const isMenuCollapsed = JSON.parse(localStorage.getItem("menuCollapsed")) || false;
+  applyMenuState(isMenuCollapsed);
+  menuToggle.addEventListener("click", () => {
+    const isCollapsed = !sidebar.classList.contains("collapsed");
+    localStorage.setItem("menuCollapsed", isCollapsed);
+    applyMenuState(isCollapsed);
+  });
+});
+
+// ===== Categories =====
+const categoriesRef = ref(db, "categories");
+const categoriesList = document.getElementById("categoriesList");
+const categoriesEmpty = document.getElementById("categoriesEmpty");
+
+const addCategoryBtn = document.getElementById("addCategoryBtn");
+const categoryModalOverlay = document.getElementById("categoryModalOverlay");
+const categoryModalCard = document.getElementById("categoryModalCard");
+const closeCategoryModal = document.getElementById("closeCategoryModal");
+const cancelCategoryForm = document.getElementById("cancelCategoryForm");
+const categoryForm = document.getElementById("categoryForm");
+const categoryNameInput = document.getElementById("categoryNameInput");
+const categoryModalTitle = document.getElementById("categoryModalTitle");
+const categoryModalSubmitBtn = document.getElementById("categoryModalSubmitBtn");
+
+let currentCategories = {};
+let editingCategoryId = null;
+
+function lockBodyScroll() {
+  document.body.style.overflow = "hidden";
+}
+
+function unlockBodyScroll() {
+  document.body.style.overflow = "";
+}
+
+function openCategoryModal(id) {
+  if (id) {
+    editingCategoryId = id;
+    categoryModalTitle.textContent = t("categories.editCategory");
+    categoryModalSubmitBtn.textContent = t("project.saveChanges");
+    categoryNameInput.value = currentCategories[id]?.name || "";
+  } else {
+    editingCategoryId = null;
+    categoryModalTitle.textContent = t("categories.addCategory");
+    categoryModalSubmitBtn.textContent = t("categories.saveCategory");
+  }
+  categoryModalOverlay.classList.add("open");
+  categoryModalCard.classList.add("open");
+  lockBodyScroll();
+  categoryNameInput.focus();
+}
+
+function closeCategoryModalFn() {
+  categoryModalOverlay.classList.remove("open");
+  categoryModalCard.classList.remove("open");
+  categoryForm.reset();
+  editingCategoryId = null;
+  unlockBodyScroll();
+}
+
+addCategoryBtn.addEventListener("click", () => openCategoryModal());
+closeCategoryModal.addEventListener("click", closeCategoryModalFn);
+cancelCategoryForm.addEventListener("click", closeCategoryModalFn);
+categoryModalOverlay.addEventListener("click", closeCategoryModalFn);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && categoryModalCard.classList.contains("open")) closeCategoryModalFn();
+});
+
+categoryForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = categoryNameInput.value.trim();
+  if (!name) return;
+
+  const request = editingCategoryId
+    ? update(ref(db, `categories/${editingCategoryId}`), { name })
+    : push(categoriesRef, { name });
+
+  request
+    .then(() => {
+      closeCategoryModalFn();
+      Swal.fire({ toast: true, icon: "success", title: editingCategoryId ? "Category updated" : "Category added", position: "top-end", showConfirmButton: false, timer: 1800 });
+    })
+    .catch((error) => {
+      console.error("Error saving category:", error);
+      Swal.fire("Error!", "Failed to save category. Please try again.", "error");
+    });
+});
+
+function renderCategories() {
+  const entries = Object.entries(currentCategories);
+  categoriesEmpty.style.display = entries.length ? "none" : "block";
+  categoriesList.innerHTML = entries
+    .map(
+      ([id, category]) => `
+        <div class="category-row">
+          <div class="category-row-icon"><i class="ti ti-tag"></i></div>
+          <span class="category-row-name">${category.name}</span>
+          <div class="category-row-actions">
+            <button type="button" class="category-icon-btn" data-action="edit" data-id="${id}" title="Edit"><i class="ti ti-pencil"></i></button>
+            <button type="button" class="category-icon-btn category-icon-btn-danger" data-action="delete" data-id="${id}" title="Delete"><i class="ti ti-trash"></i></button>
+          </div>
         </div>
-    `;
-    categoriesList.appendChild(li);
+      `
+    )
+    .join("");
 
-    // Add event listeners for edit and delete buttons
-    const editBtn = li.querySelector('.edit-category-btn');
-    const deleteBtn = li.querySelector('.delete-category-btn');
-
-    editBtn.addEventListener('click', () => editCategory(key, name));
-    deleteBtn.addEventListener('click', () => deleteCategory(key));
+  categoriesList.querySelectorAll('[data-action="edit"]').forEach((btn) => {
+    btn.addEventListener("click", () => openCategoryModal(btn.dataset.id));
+  });
+  categoriesList.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+    btn.addEventListener("click", () => deleteCategory(btn.dataset.id));
+  });
 }
 
-// Function to add a new category
-addCategoryBtn.addEventListener('click', () => {
-    const categoryName = newCategoryInput.value.trim();
+function deleteCategory(id) {
+  const category = currentCategories[id];
+  if (!category) return;
+  Swal.fire({
+    title: "Delete this category?",
+    text: `"${category.name}" will be permanently removed.`,
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#dc2626",
+    cancelButtonColor: "#6b7280",
+    confirmButtonText: "Yes, delete it",
+  }).then((result) => {
+    if (!result.isConfirmed) return;
+    remove(ref(db, `categories/${id}`)).catch((error) => {
+      console.error("Error deleting category:", error);
+      Swal.fire("Error!", "Failed to delete category. Please try again.", "error");
+    });
+  });
+}
 
-    if (categoryName) {
-        // Push new category to Firebase
-        const newCategoryRef = categoriesRef.push();
-        newCategoryRef.set({ name: categoryName })
-            .then(() => {
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Category added successfully.',
-                    icon: 'success',
-                    confirmButtonText: 'OK'
-                });
-                newCategoryInput.value = ''; // Clear the input field
-            })
-            .catch((error) => {
-                Swal.fire({
-                    title: 'Error!',
-                    text: 'Failed to add category. Please try again.',
-                    icon: 'error',
-                    confirmButtonText: 'OK'
-                });
-                console.error('Error adding category:', error);
-            });
-    } else {
-        Swal.fire({
-            title: 'Warning!',
-            text: 'Please enter a category name.',
-            icon: 'warning',
-            confirmButtonText: 'OK'
-        });
-    }
+onValue(categoriesRef, (snapshot) => {
+  currentCategories = snapshot.val() || {};
+  renderCategories();
 });
-
-// Function to edit a category
-function editCategory(key, currentName) {
-    Swal.fire({
-        title: 'Edit Category',
-        input: 'text',
-        inputValue: currentName,
-        showCancelButton: true,
-        confirmButtonText: 'Save',
-        cancelButtonText: 'Cancel',
-        inputValidator: (value) => {
-            if (!value.trim()) {
-                return 'Please enter a category name.';
-            }
-        }
-    }).then((result) => {
-        if (result.isConfirmed) {
-            const updatedName = result.value.trim();
-
-            // Update the category in Firebase
-            categoriesRef.child(key).update({ name: updatedName })
-                .then(() => {
-                    Swal.fire({
-                        title: 'Success!',
-                        text: 'Category updated successfully.',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    });
-                })
-                .catch((error) => {
-                    Swal.fire({
-                        title: 'Error!',
-                        text: 'Failed to update category. Please try again.',
-                        icon: 'error',
-                        confirmButtonText: 'OK'
-                    });
-                    console.error('Error updating category:', error);
-                });
-        }
-    });
-}
-
-// Function to delete a category
-function deleteCategory(key) {
-    Swal.fire({
-        title: 'Are you sure?',
-        text: 'You will not be able to recover this category!',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, delete it!',
-        cancelButtonText: 'No, cancel!'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Remove the category from Firebase
-            categoriesRef.child(key).remove()
-                .then(() => {
-                    Swal.fire({
-                        title: 'Deleted!',
-                        text: 'Category has been deleted.',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    });
-                })
-                .catch((error) => {
-                    Swal.fire({
-                        title: 'Error!',
-                        text: 'Failed to delete category. Please try again.',
-                        icon: 'error',
-                        confirmButtonText: 'OK'
-                    });
-                    console.error('Error deleting category:', error);
-                });
-        }
-    });
-}

@@ -3,35 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Start Page</title>
-    <link rel="shortcut icon" href="/images/logoicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="/css/index.css">
-    <script src="/js/index.js" defer></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <title>Skill Task</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .font-hero-title {
+            font-family: 'Nunito', sans-serif;
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <img src="/images/logoicon.png" alt="Logo">
-        <h2>Skill Task</h2>
-        <nav>
-            <i class="bi bi-person-circle" style="color: #9C6CFE; font-size: 40px;"></i>
-            <div class="btn-signin">
-                <a href="/form.html">
-                    <button>Sign In</button>
+<body class="bg-white min-h-screen flex flex-col justify-between">
+
+    <div class="w-full flex-1 flex flex-col justify-between p-6 md:p-12 lg:px-24">
+
+        <!-- Navbar -->
+        <header class="flex items-center justify-between w-full">
+            <!-- Logo -->
+            <a href="/index.html" class="flex items-center space-x-2">
+                <img src="/images/favicon.svg" alt="" class="w-6 h-6">
+                <span class="font-bold text-xl tracking-tight text-gray-900">Skill Task</span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600">
+                <a href="#features" class="hover:text-gray-900 transition" data-i18n="index.navFeatures">Features</a>
+                <a href="#about" class="hover:text-gray-900 transition" data-i18n="index.navAbout">About</a>
+                <a href="#workflow" class="hover:text-gray-900 transition" data-i18n="index.navWorkflow">Workflow</a>
+                <a href="#stats" class="hover:text-gray-900 transition" data-i18n="index.navInsights">Insights</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Language toggle -->
+                <div class="flex items-center text-xs font-semibold text-gray-500">
+                    <button type="button" id="langEnBtn" class="px-1.5 hover:text-gray-900 transition">EN</button>
+                    <span class="text-gray-300">|</span>
+                    <button type="button" id="langKmBtn" class="px-1.5 hover:text-gray-900 transition">ខ្មែរ</button>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="/form.html" class="bg-violet-600 hover:bg-violet-700 text-white text-xs font-medium px-4 py-2 rounded-[5px] shadow-md transition" data-i18n="index.getStarted">
+                    Get Started
                 </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden text-gray-700 text-2xl leading-none p-1">
+                    <i class="ti ti-menu-2"></i>
+                </button>
             </div>
+        </header>
+
+        <!-- Mobile Nav Panel -->
+        <nav id="mobileNav" class="hidden md:hidden flex-col items-start gap-4 text-sm font-medium text-gray-600 py-4 mt-2 border-t border-gray-100">
+            <a href="#features" class="hover:text-gray-900 transition" data-i18n="index.navFeatures">Features</a>
+            <a href="#about" class="hover:text-gray-900 transition" data-i18n="index.navAbout">About</a>
+            <a href="#workflow" class="hover:text-gray-900 transition" data-i18n="index.navWorkflow">Workflow</a>
+            <a href="#stats" class="hover:text-gray-900 transition" data-i18n="index.navInsights">Insights</a>
         </nav>
-    </header>
-    <div class="container">
-        <div class="content">
-            <h1>Let’s Start! Something With Your Task</h1>
-            <img id="changingImage" src="/images/background.png" alt="Background">
+
+        <!-- Hero Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative my-auto py-6">
+
+            <!-- Left Column: Content -->
+            <div class="lg:col-span-7 z-10">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-4" data-i18n="index.trusted">Trusted By Productive Teams.</p>
+
+                <h1 class="font-hero-title text-4xl sm:text-5xl md:text-6xl lg:text-6xl min-[1400px]:text-7xl font-normal leading-tight text-gray-900 mb-4 tracking-tight">
+                    <span data-i18n="index.headline1">We Organize Work That</span> <br />
+                    <span class="text-violet-600" data-i18n="index.headline2">People Follow Through</span>
+                </h1>
+
+                <p class="text-gray-600 text-sm md:text-base mb-6 max-w-xl leading-relaxed" data-i18n="index.desc">
+                    We Blend Boards, Deadlines, And Automation To Help Teams Plan Projects And Turn Tasks Into Progress.
+                </p>
+
+                <!-- CTA Buttons & Social Proof -->
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="/form.html" class="bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium px-4 py-2 rounded-[5px] flex items-center space-x-2 shadow-lg shadow-violet-600/30 transition">
+                        <span data-i18n="index.getStarted">Get Started</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+
+                    <a href="/form.html" class="border border-gray-300 hover:bg-gray-50 text-gray-800 text-sm font-medium px-4 py-2 rounded-[5px] transition" data-i18n="index.signIn">
+                        Sign In
+                    </a>
+
+                    <!-- Avatars -->
+                    <div class="flex items-center space-x-3 ml-0 sm:ml-4">
+                        <div class="flex -space-x-2">
+                            <div class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-br from-violet-400 to-violet-600 text-white">
+                                <i class="ti ti-mood-smile text-lg"></i>
+                            </div>
+                            <div class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-600 text-white">
+                                <i class="ti ti-checklist text-lg"></i>
+                            </div>
+                            <div class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-br from-fuchsia-400 to-fuchsia-600 text-white">
+                                <i class="ti ti-users text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs">
+                            <p class="font-bold text-gray-900" data-i18n="index.teamsShipping">200+ Teams</p>
+                            <p class="text-gray-500" data-i18n="index.shippingOnTime">Shipping On Time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div id="stats" class="flex flex-wrap gap-8 mt-8">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-violet-600">200+</h3>
+                        <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider" data-i18n="index.statActiveProjects">Active Projects</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-violet-600">120+</h3>
+                        <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider" data-i18n="index.statHappyTeams">Happy Teams</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-violet-600">20+</h3>
+                        <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider" data-i18n="index.statIntegrations">Integrations</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-violet-600">99%</h3>
+                        <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider" data-i18n="index.statOnTimeRate">On-Time Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Abstract Gradient Aura -->
+            <div class="lg:col-span-5 relative flex justify-center items-center h-40 sm:h-56 md:h-72 lg:h-96">
+                <div class="absolute w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 bg-violet-500 rounded-full filter blur-3xl opacity-60 -translate-x-6 sm:-translate-x-8 md:-translate-x-10 lg:-translate-x-12"></div>
+                <div class="absolute w-40 h-40 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 bg-indigo-600 rounded-full filter blur-3xl opacity-70 translate-x-8 sm:translate-x-10 md:translate-x-14 lg:translate-x-16"></div>
+            </div>
+
         </div>
+
     </div>
-    <div class="btn-getstart">
-        <a href="/form.html">
-            <button>Get Started</button>
-        </a>
-    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.toggle('hidden') === false;
+            mobileNav.classList.toggle('flex', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.querySelector('i').className = isOpen ? 'ti ti-x' : 'ti ti-menu-2';
+        });
+        mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+                mobileNav.classList.remove('flex');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.querySelector('i').className = 'ti ti-menu-2';
+            });
+        });
+    </script>
+    <script type="module">
+        import { setLanguage, currentLang } from '/js/i18n.js';
+        function syncLangButtons() {
+            const lang = currentLang();
+            document.getElementById('langEnBtn').classList.toggle('text-violet-600', lang === 'en');
+            document.getElementById('langKmBtn').classList.toggle('text-violet-600', lang === 'km');
+        }
+        document.getElementById('langEnBtn').addEventListener('click', () => { setLanguage('en'); syncLangButtons(); });
+        document.getElementById('langKmBtn').addEventListener('click', () => { setLanguage('km'); syncLangButtons(); });
+        syncLangButtons();
+    </script>
 </body>
 </html>

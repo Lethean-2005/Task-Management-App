@@ -4,64 +4,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Page</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="/css/form.css">
-    <script src="js/form.js" defer></script>
-    <link rel="shortcut icon" href="images/form-images/form-image.png" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="/css/form.css?v=20260816l">
+    <script type="module" src="js/form.js?v=20260816l"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-    <div class="wrapper">
-        <!-- Image Section -->
-        <div class="image-section">
-            <img src="/images/form-images/form-image.png" alt="Sample Image">
+    <div class="auth-page">
+        <!-- Left: welcome panel -->
+        <div class="image-panel">
+            <img src="/images/form-images/sidebar-bg.webp" alt="">
+            <div class="image-overlay"></div>
+            <div class="image-text">
+                <h1 data-i18n="form.welcomeBack">Welcome Back</h1>
+                <p data-i18n="form.welcomeSubtitle">Sign in to keep track of your tasks and projects.</p>
+            </div>
         </div>
 
-        <!-- Form Section -->
-        <div class="form-section">
-            <div class="container">
-                <h2>Create Account</h2>
-                
-                <!-- Login Form -->
-                <form id="loginForm">
-                    <input type="email" id="email" placeholder="Email Address" required>
-                    <input type="password" id="password" placeholder="Password" required>
-                    <button type="submit">Log In</button>
-                </form>
-
-                <div class="social-signup">
-                    <p>or sign up with</p>
-                    <div class="social-icons">
-                        <button class="facebook" onclick="showForm()">
-                            <i class="bi bi-facebook"></i>
-                        </button>
-                        <button class="google" onclick="showForm()">
-                            <i class="bi bi-google"></i>
-                        </button>
-                        <button class="linkedin" onclick="showForm()">
-                            <i class="bi bi-linkedin"></i>
-                        </button>
-                    </div>
+        <!-- Right: form -->
+        <div class="form-panel">
+            <div class="form-panel-inner">
+                <div class="lang-toggle" id="langToggle" style="display:flex; gap:6px; justify-content:flex-end; font-size:12px; font-weight:600; color:#6b7280; margin-bottom:8px;">
+                    <button type="button" id="langEnBtn" style="background:none;border:none;cursor:pointer;color:inherit;">EN</button>
+                    <span>|</span>
+                    <button type="button" id="langKmBtn" style="background:none;border:none;cursor:pointer;color:inherit;">ខ្មែរ</button>
                 </div>
 
-                <p>Have an account? <a href="./form.html">Log in</a></p>
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button type="button" id="tabLogin" class="auth-tab active" data-i18n="form.tabLogin">Login</button>
+                    <button type="button" id="tabRegister" class="auth-tab" data-i18n="form.tabRegister">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <input type="email" id="email" placeholder="Enter your email" data-i18n-placeholder="form.emailPlaceholder" required>
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="Enter your password" data-i18n-placeholder="form.passwordPlaceholder" required>
+                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                    <div class="auth-links">
+                        <a href="#" id="forgotPasswordLink" data-i18n="form.forgotPassword">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="auth-submit" data-i18n="form.logInButton">Log In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="signupForm" class="auth-form" style="display:none;">
+                    <input type="text" id="firstName" placeholder="First Name" data-i18n-placeholder="form.firstNamePlaceholder" required>
+                    <input type="text" id="lastName" placeholder="Last Name" data-i18n-placeholder="form.lastNamePlaceholder" required>
+                    <input type="email" id="signupEmail" placeholder="Email" data-i18n-placeholder="form.emailPlaceholderShort" required>
+                    <div class="password-field">
+                        <input type="password" id="signupPassword" placeholder="Password" data-i18n-placeholder="form.passwordPlaceholderShort" required>
+                        <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Show password">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                    <button type="submit" class="auth-submit" data-i18n="form.signUpButton">Sign Up</button>
+                </form>
+
+                <div class="auth-divider"><span data-i18n="form.or">or</span></div>
+
+                <button type="button" class="google-btn" id="googleBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 01-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z" />
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3a7.4 7.4 0 01-4.05 1.14c-3.11 0-5.75-2.1-6.69-4.93H1.3v3.1A12 12 0 0012 24z" />
+                        <path fill="#FBBC05" d="M5.31 14.3a7.2 7.2 0 010-4.6v-3.1H1.3a12 12 0 000 10.8z" />
+                        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 001.3 6.6l4.01 3.1C6.25 6.86 8.89 4.75 12 4.75z" />
+                    </svg>
+                    <span data-i18n="form.continueWithGoogle">Continue with Google</span>
+                </button>
+
+                <p class="auth-switch" id="loginSwitchText">
+                    <span data-i18n="form.noAccount">Don't have an account?</span> <button type="button" id="goRegister" data-i18n="form.registerLink">Register</button>
+                </p>
+                <p class="auth-switch" id="registerSwitchText" style="display:none;">
+                    <span data-i18n="form.haveAccount">Already have an account?</span> <button type="button" id="goLogin" data-i18n="form.loginLink">Login</button>
+                </p>
+
+                <p class="auth-error" id="authError"></p>
             </div>
         </div>
     </div>
-
-    <!-- Overlay -->
-    <div class="form-overlay" id="formOverlay"></div>
-
-    <!-- Signup Form Container -->
-    <div class="form-container" id="formContainer">
-        <h2>Sign Up</h2>
-        <form id="signupForm">
-            <input type="text" id="firstName" placeholder="First Name" required>
-            <input type="text" id="lastName" placeholder="Last Name" required>
-            <input type="email" id="signupEmail" placeholder="Email" required>
-            <input type="password" id="signupPassword" placeholder="Password" required>
-            <button type="submit">Sign Up</button>
-        </form>
-        <span class="close-btn" onclick="hideForm()">Close</span>
-    </div>
+    <script type="module">
+        import { setLanguage, currentLang } from '/js/i18n.js';
+        function syncLangButtons() {
+            const lang = currentLang();
+            document.getElementById('langEnBtn').style.color = lang === 'en' ? '#7C4DFF' : '';
+            document.getElementById('langKmBtn').style.color = lang === 'km' ? '#7C4DFF' : '';
+        }
+        document.getElementById('langEnBtn').addEventListener('click', () => { setLanguage('en'); syncLangButtons(); });
+        document.getElementById('langKmBtn').addEventListener('click', () => { setLanguage('km'); syncLangButtons(); });
+        syncLangButtons();
+    </script>
 </body>
 </html>

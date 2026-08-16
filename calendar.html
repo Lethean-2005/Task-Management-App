@@ -4,150 +4,279 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendar</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/calendar.css">
-    <script src="js/calendar.js" defer></script>
-    <link rel="shortcut icon" href="images/logoicon.png" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="css/calendar.css?v=20260816m">
+    <link rel="stylesheet" href="css/modal.css?v=20260816l">
+    <link rel="stylesheet" href="css/custom-select.css?v=20260816l">
+    <link rel="stylesheet" href="css/invite-modal.css?v=20260816l">
+    <script type="module" src="js/auth-guard.js?v=20260816l"></script>
+    <script type="module" src="js/calendar.js?v=20260816n"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <!-- Toggle Button -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i> <!-- Updated to use Bootstrap icon (bi-list for burger icon) -->
-        </div>
-
         <!-- Left Side Menu -->
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
                 <li>
                     <a href="dashboard.html" >
-                        <i class="bi bi-house-door"></i> <!-- Updated to use Bootstrap icon (bi-house-door for dashboard) -->
-                        <span class="menu-text">Dashboard</span>
+                        <i class="ti ti-home"></i> <!-- Updated to use Bootstrap icon (bi-house-door for dashboard) -->
+                        <span class="menu-text" data-i18n="nav.dashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="project.html">
-                        <i class="bi bi-briefcase"></i> <!-- Updated to use Bootstrap icon (bi-briefcase for projects) -->
-                        <span class="menu-text">Projects</span>
+                        <i class="ti ti-briefcase"></i> <!-- Updated to use Bootstrap icon (bi-briefcase for projects) -->
+                        <span class="menu-text" data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="calendar.html"class="active">
-                        <i class="bi bi-calendar-check"></i> <!-- Updated to use Bootstrap icon (bi-calendar-check for calendar) -->
-                        <span class="menu-text">Calendar</span>
+                        <i class="ti ti-calendar-check"></i> <!-- Updated to use Bootstrap icon (bi-calendar-check for calendar) -->
+                        <span class="menu-text" data-i18n="nav.calendar">Calendar</span>
                     </a>
                 </li>
                 <li>
                     <a href="categories.html">
-                        <i class="bi bi-tags"></i> <!-- Updated to use Bootstrap icon (bi-tags for categories) -->
-                        <span class="menu-text">Categories</span>
+                        <i class="ti ti-tags"></i> <!-- Updated to use Bootstrap icon (bi-tags for categories) -->
+                        <span class="menu-text" data-i18n="nav.categories">Categories</span>
                     </a>
                 </li>
                 <li>
                     <a href="pending_task.html">
-                        <i class="bi bi-hourglass-split"></i> <!-- Updated to use Bootstrap icon (bi-hourglass-split for pending tasks) -->
-                        <span class="menu-text">Pending Tasks</span>
+                        <i class="ti ti-hourglass"></i> <!-- Updated to use Bootstrap icon (bi-hourglass-split for pending tasks) -->
+                        <span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span>
                     </a>
                 </li>
                 <li>
                     <a href="analytics.html">
-                        <i class="bi bi-bar-chart-line"></i> <!-- Updated to use Bootstrap icon (bi-bar-chart-line for analytics) -->
-                        <span class="menu-text">Analytics</span>
+                        <i class="ti ti-chart-bar"></i> <!-- Updated to use Bootstrap icon (bi-bar-chart-line for analytics) -->
+                        <span class="menu-text" data-i18n="nav.analytics">Analytics</span>
                     </a>
                 </li>
                 <li>
                     <a href="setting.html">
-                        <i class="bi bi-gear"></i>
-                        <span class="menu-text">Setting</span>
+                        <i class="ti ti-settings"></i>
+                        <span class="menu-text" data-i18n="nav.settings">Setting</span>
                     </a>
                 </li>
-            </ul>
+</ul>
         </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <div class="wrapper">
-                <div class="container-calendar">
-                    <div id="left">
-                        <h1>Dynamic Calendar</h1>
-                        <div id="event-section">
-                            <h3>Add Event</h3>
-                            <input type="date" id="eventDate">
-                            <input type="text"
-                                id="eventTitle"
-                                placeholder="Event Title">
-                            <input type="text"
-                                id="eventDescription"
-                                placeholder="Event Description">
-                            <button id="addEvent" onclick="addEvent()">
-                                Add
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Calendar</span>
+                    </div>
+                    <h1 class="app-topbar-title" id="topbarTitle">Calendar</h1>
+                </div>
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
                             </button>
-                        </div>
-                        <div id="reminder-section">
-                            <h3>Reminders</h3>
-                            <!-- List to display reminders -->
-                            <ul id="reminderList">
-                                <li data-event-id="1">
-                                    <strong>Event Title</strong>
-                                    - Event Description on Event Date
-                                    <button class="delete-event"
-                                        onclick="deleteEvent(1)">
-                                        Delete
-                                    </button>
-                                </li>
-                            </ul>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
                         </div>
                     </div>
-                    <div id="right">
-                        <h3 id="monthAndYear"></h3>
-                        <div class="button-container-calendar">
-                            <button id="previous"
-                                    onclick="previous()">
-                                ‹
+
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
                             </button>
-                            <button id="next"
-                                    onclick="next()">
-                                ›
-                            </button>
-                        </div>
-                        <table class="table-calendar"
-                            id="calendar"
-                            data-lang="en">
-                            <thead id="thead-month"></thead>
-                            <!-- Table body for displaying the calendar -->
-                            <tbody id="calendar-body"></tbody>
-                        </table>
-                        <div class="footer-container-calendar">
-                            <label for="month">Jump To: </label>
-                            <!-- Dropdowns to select a specific month and year -->
-                            <select id="month" onchange="jump()">
-                                <option value=0>Jan</option>
-                                <option value=1>Feb</option>
-                                <option value=2>Mar</option>
-                                <option value=3>Apr</option>
-                                <option value=4>May</option>
-                                <option value=5>Jun</option>
-                                <option value=6>Jul</option>
-                                <option value=7>Aug</option>
-                                <option value=8>Sep</option>
-                                <option value=9>Oct</option>
-                                <option value=10>Nov</option>
-                                <option value=11>Dec</option>
-                            </select>
-                            <!-- Dropdown to select a specific year -->
-                            <select id="year" onchange="jump()"></select>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <div class="calendar-wrap">
+                <div class="calendar-toolbar">
+                    <div class="calendar-toolbar-left">
+                        <div class="calendar-month-title-row">
+                            <h2 id="calMonthTitle"></h2>
+                        </div>
+                        <p class="calendar-today-sub" id="calTodaySub"></p>
+                    </div>
+                    <div class="calendar-toolbar-right">
+                        <button id="calTodayBtn" class="calendar-text-btn" data-i18n="calendar.today">Today</button>
+                        <button id="calPrevWeek" class="calendar-text-btn"><i class="ti ti-chevron-left"></i> <span data-i18n="calendar.prev">Prev</span></button>
+                        <button id="calNextWeek" class="calendar-text-btn"><span data-i18n="calendar.next">Next</span> <i class="ti ti-chevron-right"></i></button>
+                        <button id="calAddEventBtn" class="btn-calendar-add"><i class="ti ti-plus"></i> <span data-i18n="calendar.createActivity">Create Activity</span></button>
+                    </div>
+                </div>
+
+                <div class="calendar-agenda-grid" id="calendarAgendaGrid"></div>
+            </div>
+
+            <!-- New Event modal -->
+            <div class="modal-overlay" id="eventModalOverlay"></div>
+            <div class="modal-card" id="eventModalCard">
+                <div class="modal-card-header">
+                    <h2 data-i18n="calendar.newActivity">New Activity</h2>
+                    <button type="button" id="closeEventModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <form id="eventForm" class="modal-card-body">
+                    <div class="form-group">
+                        <label for="eventDate" class="form-label" data-i18n="calendar.date">Date</label>
+                        <input type="date" id="eventDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTitle" class="form-label" data-i18n="calendar.title">Title</label>
+                        <input type="text" id="eventTitle" class="form-control" placeholder="Activity title" data-i18n-placeholder="calendar.activityTitlePlaceholder" required>
+                    </div>
+                    <div class="form-group form-group-row">
+                        <div>
+                            <label for="eventStartTime" class="form-label" data-i18n="calendar.startTime">Start time</label>
+                            <input type="time" id="eventStartTime" class="form-control">
+                        </div>
+                        <div>
+                            <label for="eventEndTime" class="form-label" data-i18n="calendar.endTime">End time</label>
+                            <input type="time" id="eventEndTime" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventLocation" class="form-label" data-i18n="calendar.location">Location</label>
+                        <input type="text" id="eventLocation" class="form-control" placeholder="Optional location" data-i18n-placeholder="calendar.locationPlaceholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription" class="form-label" data-i18n="calendar.description">Description</label>
+                        <textarea id="eventDescription" class="form-control" placeholder="Optional description" data-i18n-placeholder="calendar.descriptionPlaceholder" rows="3"></textarea>
+                    </div>
+                    <div class="modal-card-actions">
+                        <button type="button" id="cancelEventForm" class="btn-modal-secondary" data-i18n="project.cancel">Cancel</button>
+                        <button type="submit" class="btn-modal-primary" data-i18n="calendar.addActivity">Add Activity</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Invite Members modal -->
+            <div class="modal-overlay" id="inviteModalOverlay"></div>
+            <div class="modal-card invite-modal-card" id="inviteModalCard">
+                <div class="modal-card-header">
+                    <div class="invite-modal-heading">
+                        <span class="invite-modal-icon"><i class="ti ti-user-plus"></i></span>
+                        <div>
+                            <h2 data-i18n="calendar.inviteToActivity">Invite to Activity</h2>
+                            <p class="invite-modal-subtitle" data-i18n="calendar.inviteSubtitle">Share this activity with teammates.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="closeInviteModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <div class="modal-card-body invite-modal-body">
+                    <form id="inviteMemberForm">
+                        <label class="invite-form-label"><span data-i18n="project.inviteMembers">Invite Members</span> <i class="ti ti-info-circle" title="Invite teammates by email"></i></label>
+                        <div class="invite-form-controls">
+                            <input type="email" id="inviteEmailInput" placeholder="Email address..." data-i18n-placeholder="project.emailPlaceholder" required>
+                            <select id="invitePermissionSelect">
+                                <option value="Can view">Can view</option>
+                                <option value="Can edit">Can edit</option>
+                                <option value="Can manage">Can manage</option>
+                            </select>
+                            <button type="submit" class="invite-send-btn" data-i18n="project.invite">Invite</button>
+                        </div>
+                    </form>
+
+                    <div class="invite-members-section">
+                        <div class="invite-members-heading" data-i18n="project.membersWithAccess">Members with access</div>
+                        <div id="inviteMembersList" class="invite-members-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Member modal -->
+            <div class="modal-overlay" id="editMemberModalOverlay"></div>
+            <div class="modal-card" id="editMemberModalCard">
+                <div class="modal-card-header">
+                    <h2 data-i18n="project.editMember">Edit Member</h2>
+                    <button type="button" id="closeEditMemberModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <form id="editMemberForm" class="modal-card-body">
+                    <div class="form-group">
+                        <label for="editMemberNameInput" class="form-label" data-i18n="project.displayName">Display name</label>
+                        <input type="text" id="editMemberNameInput" class="form-control" placeholder="Enter a display name" required>
+                    </div>
+                    <div class="modal-card-actions">
+                        <button type="button" id="cancelEditMemberForm" class="btn-modal-secondary" data-i18n="project.cancel">Cancel</button>
+                        <button type="submit" class="btn-modal-primary" data-i18n="project.save">Save</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js"></script>
 </body>
 </html>

@@ -7,249 +7,301 @@
     <title>Analytics Dashboard</title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="css/analytics.css?v=20260816l">
+    <script type="module" src="js/auth-guard.js?v=20260816l"></script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <link rel="stylesheet" href="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.min.css">
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <!-- Toggle Button -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i> 
-        </div>
-
         <!-- Left Side Menu -->
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
                 <li>
                     <a href="dashboard.html">
-                        <i class="bi bi-house-door"></i> 
-                        <span class="menu-text">Dashboard</span>
+                        <i class="ti ti-home"></i> 
+                        <span class="menu-text" data-i18n="nav.dashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="project.html">
-                        <i class="bi bi-briefcase"></i> 
-                        <span class="menu-text">Projects</span>
+                        <i class="ti ti-briefcase"></i> 
+                        <span class="menu-text" data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="calendar.html">
-                        <i class="bi bi-calendar-check"></i> 
-                        <span class="menu-text">Calendar</span>
+                        <i class="ti ti-calendar-check"></i> 
+                        <span class="menu-text" data-i18n="nav.calendar">Calendar</span>
                     </a>
                 </li>
                 <li>
                     <a href="categories.html">
-                        <i class="bi bi-tags"></i> 
-                        <span class="menu-text">Categories</span>
+                        <i class="ti ti-tags"></i> 
+                        <span class="menu-text" data-i18n="nav.categories">Categories</span>
                     </a>
                 </li>
                 <li>
                     <a href="pending_task.html">
-                        <i class="bi bi-hourglass-split"></i> 
-                        <span class="menu-text">Pending Tasks</span>
+                        <i class="ti ti-hourglass"></i> 
+                        <span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span>
                     </a>
                 </li>
                 <li>
                     <a href="#" class="active">
-                        <i class="bi bi-bar-chart-line"></i> 
-                        <span class="menu-text">Analytics</span>
+                        <i class="ti ti-chart-bar"></i> 
+                        <span class="menu-text" data-i18n="nav.analytics">Analytics</span>
                     </a>
                 </li>
                 <li>
                     <a href="setting.html">
-                        <i class="bi bi-gear"></i>
-                        <span class="menu-text">Setting</span>
+                        <i class="ti ti-settings"></i>
+                        <span class="menu-text" data-i18n="nav.settings">Setting</span>
                     </a>
                 </li>
-            </ul>
+</ul>
         </div>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <h1>Welcome to Skill Task</h1>
-                <!-- Cards Section -->
-                <section class="card-container">
-                    <div class="card total" data-title="Project" data-percent="15%">
-                        <h2>Project</h2>
-                        <span>15% of total</span>
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Analytics</span>
                     </div>
-                    <div class="card active" data-title="Deadline" data-percent="14%">
-                        <h2>Deadline</h2>
-                        <span>14% of total</span>
+                    <h1 class="app-topbar-title" id="topbarTitle">Analytics</h1>
+                </div>
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
+                            </button>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
+                        </div>
                     </div>
-                    <div class="card completed" data-title="Type" data-percent="81%">
-                        <h2>Type</h2>
-                        <span>81% of total</span>
+
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="card additional-active" data-title="Completed" data-percent="14%">
-                        <h2>Completed</h2>
-                        <span>14% of total</span>
-                    </div>
-                </section>
-        
-                <!-- Charts Section -->
-                <section class="chart-container">
-                    <h2>To Do Analytics</h2>
-                    <canvas id="shipmentChart" width="400" height="200"></canvas>
-                </section>
-        
-                <section class="chart-container">
-                    <h2>The Process Analytics</h2>
-                    <canvas id="revenueChart" width="400" height="200"></canvas>
-                </section>
-        
-                <section class="chart-container">
-                    <h2>Done Analytics</h2>
-                    <canvas id="expensesChart" width="400" height="200"></canvas>
-                </section>
-        
-                <!-- Buttons for Time Frame Selection -->
-                <div class="chart-buttons">
-                    <button id="yearBtn">Year</button>
-                    <button id="monthBtn">Month</button>
-                    <button id="weekBtn">Week</button>
-                    <button id="allBtn">All</button>
                 </div>
             </div>
-        
-            <!-- Scripts -->
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-            <script>
-                // Sample data for the charts (Replace with your actual data)
-                const chartData = {
-                    shipment: {
-                        labels: ["Project A", "Project B", "Project C"],
-                        data: [15, 50, 35]
-                    },
-                    revenue: {
-                        labels: ["Q1", "Q2", "Q3", "Q4"],
-                        data: [25, 45, 70, 55]
-                    },
-                    expenses: {
-                        labels: ["Task 1", "Task 2", "Task 3", "Task 4"],
-                        data: [30, 40, 50, 60]
-                    }
-                };
 
-                // Initialize the charts
-                let shipmentChartInstance, revenueChartInstance, expensesChartInstance;
+            <!-- Analytics Header -->
+            <div class="analytics-header">
+                <div>
+                    <h1 id="analyticsWelcome">Welcome back</h1>
+                    <p class="analytics-subtitle" data-i18n="analytics.subtitle">Here's what's happening across your projects.</p>
+                </div>
+                <div class="analytics-header-controls">
+                    <select id="analyticsRangeSelect">
+                        <option value="week" data-i18n="analytics.thisWeek">This Week</option>
+                        <option value="month" selected data-i18n="analytics.thisMonth">This Month</option>
+                        <option value="year" data-i18n="analytics.thisYear">This Year</option>
+                        <option value="all" data-i18n="analytics.allTime">All Time</option>
+                    </select>
+                    <span class="analytics-date-badge"><i class="ti ti-calendar"></i> <span id="analyticsDateLabel"></span></span>
+                    <button type="button" id="exportCsvBtn" class="analytics-export-btn"><i class="ti ti-download"></i> <span data-i18n="analytics.exportCsv">Export CSV</span></button>
+                </div>
+            </div>
 
-                function initializeCharts(timeFrame) {
-                    const data = timeFrame === 'year' ? chartData : timeFrame === 'month' ? chartData : timeFrame === 'week' ? chartData : chartData;
+            <!-- Stat cards -->
+            <div class="analytics-stats">
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label" data-i18n="analytics.totalTasks">TOTAL TASKS</span>
+                        <i class="ti ti-checklist"></i>
+                    </div>
+                    <div class="analytics-stat-value-row">
+                        <span class="analytics-stat-value" id="statTotalTasks">0</span>
+                        <canvas class="analytics-sparkline" id="sparkTotalTasks" width="70" height="28"></canvas>
+                    </div>
+                    <span class="analytics-stat-caption" id="statTotalTasksCaption">—</span>
+                </div>
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label" data-i18n="analytics.completedTasks">COMPLETED TASKS</span>
+                        <i class="ti ti-circle-check"></i>
+                    </div>
+                    <div class="analytics-stat-value-row">
+                        <span class="analytics-stat-value" id="statCompletedTasks">0</span>
+                        <canvas class="analytics-sparkline" id="sparkCompletedTasks" width="70" height="28"></canvas>
+                    </div>
+                    <span class="analytics-stat-caption" id="statCompletedTasksCaption">—</span>
+                </div>
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label" data-i18n="analytics.activeProjects">ACTIVE PROJECTS</span>
+                        <i class="ti ti-briefcase"></i>
+                    </div>
+                    <div class="analytics-stat-value-row">
+                        <span class="analytics-stat-value" id="statActiveProjects">0</span>
+                        <canvas class="analytics-sparkline" id="sparkActiveProjects" width="70" height="28"></canvas>
+                    </div>
+                    <span class="analytics-stat-caption" id="statActiveProjectsCaption">—</span>
+                </div>
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label" data-i18n="analytics.completionRate">COMPLETION RATE</span>
+                        <i class="ti ti-chart-donut"></i>
+                    </div>
+                    <div class="analytics-stat-value-row">
+                        <span class="analytics-stat-value" id="statCompletionRate">0%</span>
+                        <canvas class="analytics-sparkline" id="sparkCompletionRate" width="70" height="28"></canvas>
+                    </div>
+                    <span class="analytics-stat-caption" id="statCompletionRateCaption">—</span>
+                </div>
+            </div>
 
-                    if (shipmentChartInstance) shipmentChartInstance.destroy();
-                    shipmentChartInstance = new Chart(document.getElementById('shipmentChart').getContext('2d'), {
-                        type: 'bar',
-                        data: {
-                            labels: data.shipment.labels,
-                            datasets: [{
-                                label: 'To Do Analytics (%)',
-                                data: data.shipment.data,
-                                backgroundColor: '#FFB6C1',
-                                borderColor: '#FF6347',
-                                borderWidth: 1
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    max: 100
-                                }
-                            }
-                        }
-                    });
+            <!-- Charts row -->
+            <div class="analytics-charts-row">
+                <div class="analytics-panel analytics-panel-wide">
+                    <div class="analytics-panel-header">
+                        <div>
+                            <h2 data-i18n="analytics.taskActivity">Task Activity</h2>
+                            <p class="analytics-panel-total"><span data-i18n="analytics.totalTasksColon">Total tasks:</span> <strong id="heatmapTotal">0</strong></p>
+                        </div>
+                        <div class="analytics-legend">
+                            <span><span class="analytics-legend-dot dot-new"></span> <span data-i18n="analytics.legendNew">New</span></span>
+                            <span><span class="analytics-legend-dot dot-done"></span> <span data-i18n="analytics.legendCompleted">Completed</span></span>
+                        </div>
+                        <div class="analytics-range-tabs">
+                            <button type="button" class="analytics-range-tab" data-range="week" data-i18n="analytics.weekly">Weekly</button>
+                            <button type="button" class="analytics-range-tab active" data-range="month" data-i18n="analytics.monthly">Monthly</button>
+                            <button type="button" class="analytics-range-tab" data-range="year" data-i18n="analytics.yearly">Yearly</button>
+                        </div>
+                    </div>
+                    <div class="analytics-heatmap" id="taskHeatmap"></div>
+                    <div class="analytics-heatmap-tooltip" id="heatmapTooltip"></div>
+                </div>
 
-                    if (revenueChartInstance) revenueChartInstance.destroy();
-                    revenueChartInstance = new Chart(document.getElementById('revenueChart').getContext('2d'), {
-                        type: 'line',
-                        data: {
-                            labels: data.revenue.labels,
-                            datasets: [{
-                                label: 'The Process Analytics (%)',
-                                data: data.revenue.data,
-                                fill: false,
-                                borderColor: '#4BC0C0',
-                                tension: 0.1
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    max: 100
-                                }
-                            }
-                        }
-                    });
+                <div class="analytics-panel">
+                    <div class="analytics-panel-header">
+                        <div>
+                            <h2 data-i18n="analytics.tasksByStatus">Tasks by Status</h2>
+                            <p class="analytics-panel-total" id="statusBreakdownRange">All time</p>
+                        </div>
+                    </div>
+                    <div class="analytics-status-chart-wrap">
+                        <canvas id="statusBarChart"></canvas>
+                    </div>
+                    <button type="button" class="analytics-insight-btn" id="getInsightBtn"><i class="ti ti-bulb"></i> <span data-i18n="analytics.getInsight">Get insight</span></button>
+                    <p class="analytics-insight-text" id="insightText" style="display:none;"></p>
+                </div>
+            </div>
 
-                    if (expensesChartInstance) expensesChartInstance.destroy();
-                    expensesChartInstance = new Chart(document.getElementById('expensesChart').getContext('2d'), {
-                        type: 'pie',
-                        data: {
-                            labels: data.expenses.labels,
-                            datasets: [{
-                                label: 'Done Analytics (%)',
-                                data: data.expenses.data,
-                                backgroundColor: ['#FF6347', '#FFB6C1', '#FF4500', '#32CD32'],
-                                borderColor: '#fff',
-                                borderWidth: 1
-                            }]
-                        },
-                        options: {
-                            responsive: true
-                        }
-                    });
-                }
+            <!-- Upcoming tasks table -->
+            <div class="analytics-table-section">
+                <div class="analytics-table-header">
+                    <h2 data-i18n="analytics.upcomingTasks">Upcoming Tasks</h2>
+                    <div class="analytics-table-actions">
+                        <div class="analytics-search-box">
+                            <i class="ti ti-search"></i>
+                            <input type="text" id="taskSearchInput" placeholder="Search tasks..." data-i18n-placeholder="analytics.searchTasks">
+                        </div>
+                        <a href="pending_task.html" class="analytics-view-all-btn"><i class="ti ti-list"></i> <span data-i18n="analytics.viewAllTasks">View All Tasks</span></a>
+                    </div>
+                </div>
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="analytics.colTask">Task</th>
+                                <th data-i18n="analytics.colProject">Project</th>
+                                <th data-i18n="analytics.colStatus">Status</th>
+                                <th data-i18n="analytics.colPriority">Priority</th>
+                                <th data-i18n="analytics.colDueDate">Due Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody"></tbody>
+                    </table>
+                    <p class="analytics-table-empty" id="tasksTableEmpty" style="display:none;" data-i18n="analytics.noTasksFound">No tasks found.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                // Set default time frame to 'Year'
-                initializeCharts('year');
-
-                // Add event listeners to buttons
-                document.getElementById('yearBtn').addEventListener('click', () => initializeCharts('year'));
-                document.getElementById('monthBtn').addEventListener('click', () => initializeCharts('month'));
-                document.getElementById('weekBtn').addEventListener('click', () => initializeCharts('week'));
-                docume// Add event listeners to buttons
-                document.getElementById('yearBtn').addEventListener('click', () => {
-                    // Change active button
-                    setActiveButton('yearBtn');
-                    initializeCharts('year');
-                });
-                document.getElementById('monthBtn').addEventListener('click', () => {
-                    // Change active button
-                    setActiveButton('monthBtn');
-                    initializeCharts('month');
-                });
-                document.getElementById('weekBtn').addEventListener('click', () => {
-                    // Change active button
-                    setActiveButton('weekBtn');
-                    initializeCharts('week');
-                });
-                document.getElementById('allBtn').addEventListener('click', () => {
-                    // Change active button
-                    setActiveButton('allBtn');
-                    initializeCharts('all');
-                });
-                
-                // Function to set the active class on the clicked button
-                function setActiveButton(activeId) {
-                    const buttons = document.querySelectorAll('.chart-buttons button');
-                    buttons.forEach(button => {
-                        button.classList.remove('active');  // Remove 'active' from all buttons
-                    });
-                    document.getElementById(activeId).classList.add('active');  // Add 'active' to clicked button
-                }
-                nt.getElementById('allBtn').addEventListener('click', () => initializeCharts('all'));
-        
-        </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="js/analytics.js?v=20260817a"></script>
 </body>
 </html>

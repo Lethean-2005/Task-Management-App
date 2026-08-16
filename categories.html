@@ -3,210 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/categories.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/i18n.css?v=20260816n">
+    <link rel="stylesheet" href="css/categories.css?v=20260817a">
+    <script type="module" src="js/auth-guard.js?v=20260816l"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <title>Categories</title>
+    <link rel="stylesheet" href="css/navbar.css?v=20260816l">
+    <script type="module" src="js/navbar.js?v=20260816m"></script>
+    <link rel="stylesheet" href="css/modal.css?v=20260816l">
+    <link rel="stylesheet" href="css/sweetalert-theme.css?v=20260816l">
+    <link rel="stylesheet" href="css/dark-mode.css?v=20260816l">
 </head>
 <body>
     <div class="container">
-        <!-- Toggle Button -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="bi bi-list"></i> <!-- Updated to use Bootstrap icon (bi-list for burger icon) -->
-        </div>
-
-        <!-- Left Side Menu -->
         <div class="sidebar" id="sidebar">
             <div class="logo">
-                <img src="images/logoicon.png" alt="Logo">
+                <img src="images/favicon.svg" alt="Logo">
                 <span class="logo-text">Skill Task</span>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="ti ti-menu-2"></i>
+                </div>
             </div>
             <ul class="menu">
                 <li>
-                    <a href="dashboard.html" >
-                        <i class="bi bi-house-door"></i> <!-- Updated to use Bootstrap icon (bi-house-door for dashboard) -->
-                        <span class="menu-text">Dashboard</span>
+                    <a href="dashboard.html">
+                        <i class="ti ti-home"></i>
+                        <span class="menu-text" data-i18n="nav.dashboard">Dashboard</span>
                     </a>
                 </li>
                 <li>
                     <a href="project.html">
-                        <i class="bi bi-briefcase"></i> <!-- Updated to use Bootstrap icon (bi-briefcase for projects) -->
-                        <span class="menu-text">Projects</span>
+                        <i class="ti ti-briefcase"></i>
+                        <span class="menu-text" data-i18n="nav.projects">Projects</span>
                     </a>
                 </li>
                 <li>
                     <a href="calendar.html">
-                        <i class="bi bi-calendar-check"></i> <!-- Updated to use Bootstrap icon (bi-calendar-check for calendar) -->
-                        <span class="menu-text">Calendar</span>
+                        <i class="ti ti-calendar-check"></i>
+                        <span class="menu-text" data-i18n="nav.calendar">Calendar</span>
                     </a>
                 </li>
                 <li>
-                    <a href="categories.html"class="active">
-                        <i class="bi bi-tags"></i> <!-- Updated to use Bootstrap icon (bi-tags for categories) -->
-                        <span class="menu-text">Categories</span>
+                    <a href="categories.html" class="active">
+                        <i class="ti ti-tags"></i>
+                        <span class="menu-text" data-i18n="nav.categories">Categories</span>
                     </a>
                 </li>
                 <li>
                     <a href="pending_task.html">
-                        <i class="bi bi-hourglass-split"></i> <!-- Updated to use Bootstrap icon (bi-hourglass-split for pending tasks) -->
-                        <span class="menu-text">Pending Tasks</span>
+                        <i class="ti ti-hourglass"></i>
+                        <span class="menu-text" data-i18n="nav.pendingTasks">Pending Tasks</span>
                     </a>
                 </li>
                 <li>
                     <a href="analytics.html">
-                        <i class="bi bi-bar-chart-line"></i> <!-- Updated to use Bootstrap icon (bi-bar-chart-line for analytics) -->
-                        <span class="menu-text">Analytics</span>
+                        <i class="ti ti-chart-bar"></i>
+                        <span class="menu-text" data-i18n="nav.analytics">Analytics</span>
                     </a>
                 </li>
                 <li>
                     <a href="setting.html">
-                        <i class="bi bi-gear"></i>
-                        <span class="menu-text">Setting</span>
+                        <i class="ti ti-settings"></i>
+                        <span class="menu-text" data-i18n="nav.settings">Setting</span>
                     </a>
                 </li>
             </ul>
         </div>
 
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
         <!-- Main Content -->
         <div class="main-content" id="mainContent">
-            <h1>Your Categories</h1>
-            <!-- Categories Section -->
-            <section class="categories-container">
-                <h1>My Categories</h1>
-                <ul id="categories-list">
-                    <!-- Dynamic category items will be inserted here -->
-                </ul>
-                <div class="add-category">
-                    <input type="text" id="new-category" placeholder="+ Add more">
-                    <button id="add-category-btn">Add</button>
-                </div>
-            </section>
-        </div>
-    </div><script type="module">
-        // Import the Firebase functions
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
-        import { getDatabase, ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
-
-        // Firebase configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyDX-sHpuS0og69TgIwe3JzQlIdKEbaNGXU",
-            authDomain: "task-management-6c572.firebaseapp.com",
-            databaseURL: "https://task-management-6c572-default-rtdb.firebaseio.com",
-            projectId: "task-management-6c572",
-            storageBucket: "task-management-6c572.appspot.com",
-            messagingSenderId: "384210904544",
-            appId: "1:384210904544:web:e6c6ac10efcee8ccb77785"
-        };
-
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const database = getDatabase(app);
-        const categoriesRef = ref(database, 'categories');
-
-        const categoriesList = document.getElementById('categories-list');
-        const newCategoryInput = document.getElementById('new-category');
-        const addCategoryBtn = document.getElementById('add-category-btn');
-
-        // Function to render categories
-        const renderCategories = (categories) => {
-            categoriesList.innerHTML = '';
-            for (const [key, category] of Object.entries(categories)) {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span>${category.name}</span>
-                    <div class="category-actions">
-                        <button class="edit-category-btn" data-id="${key}"><i class="bi bi-pencil"></i></button>
-                        <button class="delete-category-btn" data-id="${key}"><i class="bi bi-trash"></i></button>
+            <div class="app-topbar">
+                <div class="app-topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+                    <div>
+                        <div class="app-topbar-breadcrumb">
+                        <span data-i18n="topbar.pages">Pages</span>
+                        <i class="ti ti-chevron-right"></i>
+                        <span id="topbarCrumb">Categories</span>
                     </div>
-                `;
-                categoriesList.appendChild(li);
-            }
+                    <h1 class="app-topbar-title" id="topbarTitle">Categories</h1>
+                </div>
+                </div>
+                <div class="app-topbar-right">
+                    <div class="navbar-dropdown" id="langDropdownWrap">
+                        <button type="button" class="navbar-lang-btn">
+                            <i class="ti ti-world"></i>
+                            <span id="langDropdownLabel">English</span>
+                        </button>
+                        <div class="navbar-dropdown-menu" id="langDropdownMenu">
+                            <button type="button" class="navbar-dropdown-item" data-lang="en">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="">
+                                English
+                            </button>
+                            <button type="button" class="navbar-dropdown-item" data-lang="km">
+                                <img src="https://flagcdn.com/w40/kh.png" alt="">
+                                ភាសាខ្មែរ
+                            </button>
+                        </div>
+                    </div>
 
-            // Attach event listeners to edit and delete buttons
-            document.querySelectorAll('.edit-category-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const id = e.target.closest('button').dataset.id;
-                    const newName = prompt('Edit category name:');
-                    if (newName) {
-                        update(ref(database, `categories/${id}`), { name: newName });
-                    }
-                });
-            });
+                    <div class="navbar-dropdown" id="profileDropdownWrap">
+                        <button type="button" class="navbar-profile-btn">
+                            <i class="ti ti-user-circle"></i>
+                            <span id="navbarUserName">Account</span>
+                            <i class="ti ti-chevron-down"></i>
+                        </button>
+                        <div class="navbar-dropdown-menu navbar-dropdown-menu-right" id="profileDropdownMenu">
+                            <div class="navbar-profile-summary">
+                                <i class="ti ti-user-circle"></i>
+                                <div>
+                                    <p id="navbarProfileName">Account <i class="ti ti-rosette-discount-check navbar-verified-badge" id="navbarVerifiedBadge" title="Not verified"></i><span class="navbar-admin-badge" id="navbarAdminBadge" style="display:none;" title="Admin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-lock-exclamation">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M15 21h-8a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10a2 2 0 0 1 1.734 1.002" />
+    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+    <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+    <path d="M19 16v3" />
+    <path d="M19 22v.01" />
+</svg></span></p>
+                                    <p id="navbarProfileEmail"></p>
+                                </div>
+                            </div>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-user-cog"></i> <span data-i18n="navbar.accountSettings">Account Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-plug-connected"></i> <span data-i18n="navbar.integrations">Integrations</span>
+                            </a>
+                            <a href="setting.html" class="navbar-dropdown-item">
+                                <i class="ti ti-settings"></i> <span data-i18n="navbar.settings">Settings</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-book-2"></i> <span data-i18n="navbar.guide">Guide</span>
+                            </a>
+                            <a href="#" class="navbar-dropdown-item">
+                                <i class="ti ti-help-circle"></i> <span data-i18n="navbar.helpCenter">Help Center</span>
+                            </a>
+                            <div class="navbar-plan-row">
+                                <div class="navbar-plan-text">
+                                    <span class="navbar-plan-label" data-i18n="navbar.freePlan">Free Plan</span>
+                                    <span class="navbar-plan-sub" data-i18n="navbar.views">12,000 views</span>
+                                </div>
+                                <button type="button" class="navbar-plan-upgrade-btn" data-i18n="navbar.upgrade">Upgrade</button>
+                            </div>
+                            <button type="button" class="navbar-dropdown-item navbar-dropdown-item-danger" id="navbarLogoutBtn">
+                                <i class="ti ti-logout"></i> <span data-i18n="navbar.logOut">Log Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            document.querySelectorAll('.delete-category-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const id = e.target.closest('button').dataset.id;
-                    remove(ref(database, `categories/${id}`));
-                });
-            });
-        };
+            <!-- Categories -->
+            <div class="categories-header">
+                <div>
+                    <h1 data-i18n="categories.title">Categories</h1>
+                    <p class="categories-subtitle" data-i18n="categories.subtitle">Organize your projects and tasks with custom categories.</p>
+                </div>
+                <button type="button" id="addCategoryBtn" class="categories-add-btn"><i class="ti ti-plus"></i> <span data-i18n="categories.addCategory">Add Category</span></button>
+            </div>
 
-        // Fetch categories from Firebase
-        onValue(categoriesRef, (snapshot) => {
-            const data = snapshot.val();
-            if (data) {
-                renderCategories(data);
-            } else {
-                categoriesList.innerHTML = '<li>No categories found</li>';
-            }
-        });
+            <div class="categories-card">
+                <div id="categoriesList" class="categories-list"></div>
+                <p class="categories-empty" id="categoriesEmpty" style="display:none;" data-i18n="categories.empty">No categories yet. Add your first one to get started.</p>
+            </div>
 
-        // Add a new category
-        addCategoryBtn.addEventListener('click', () => {
-            const categoryName = newCategoryInput.value.trim();
-            if (categoryName) {
-                push(categoriesRef, { name: categoryName });
-                newCategoryInput.value = '';
-            } else {
-                alert('Please enter a category name');
-            }
-        });
-        // DOM Elements
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const mainContent = document.getElementById('mainContent');
-    const menuItems = document.querySelectorAll('.sidebar .menu li a');
+            <!-- Add/Edit Category modal -->
+            <div class="modal-overlay" id="categoryModalOverlay"></div>
+            <div class="modal-card" id="categoryModalCard">
+                <div class="modal-card-header">
+                    <h2 id="categoryModalTitle" data-i18n="categories.addCategory">Add Category</h2>
+                    <button type="button" id="closeCategoryModal" class="modal-close-btn" title="Close" data-i18n-title="common.close"><i class="ti ti-x"></i></button>
+                </div>
+                <form id="categoryForm" class="modal-card-body">
+                    <div class="form-group">
+                        <label for="categoryNameInput" class="form-label" data-i18n="categories.categoryName">Category name</label>
+                        <input type="text" id="categoryNameInput" class="form-control" placeholder="e.g. Marketing" data-i18n-placeholder="categories.categoryNamePlaceholder" required autocomplete="off">
+                    </div>
+                    <div class="modal-card-actions">
+                        <button type="button" id="cancelCategoryForm" class="btn-modal-secondary" data-i18n="categories.cancel">Cancel</button>
+                        <button type="submit" class="btn-modal-primary" id="categoryModalSubmitBtn" data-i18n="categories.saveCategory">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
-    // Toggle menu collapse/expand
-    menuToggle.addEventListener('click', () => {
-        // Toggle 'collapsed' class for sidebar and adjust main content
-        sidebar.classList.toggle('collapsed');
-        mainContent.classList.toggle('expanded');
-
-        // Dynamically adjust mainContent width
-        if (sidebar.classList.contains('collapsed')) {
-            mainContent.style.width = `calc(100% - 80px)`; // Sidebar is collapsed
-        } else {
-            mainContent.style.width = `calc(100% - 250px)`; // Sidebar is expanded
-        }
-
-        // Toggle the icon between 'bi-list' (menu icon) and 'bi-x' (close icon)
-        const icon = menuToggle.querySelector('i');
-        if (sidebar.classList.contains('collapsed')) {
-            icon.classList.remove('bi-list');
-            icon.classList.add('bi-x');
-        } else {
-            icon.classList.remove('bi-x');
-            icon.classList.add('bi-list');
-        }
-    });
-
-    // Highlight the active menu item on click
-    menuItems.forEach(item => {
-        item.addEventListener('click', () => {
-            // Remove 'active' class from all menu items
-            menuItems.forEach(i => i.classList.remove('active'));
-            // Add 'active' class to the clicked item
-            item.classList.add('active');
-        });
-    });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/notifyjs-browser/dist/notify.js"></script>
-    <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="js/categories.js?v=20260817a"></script>
 </body>
 </html>

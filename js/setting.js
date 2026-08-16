@@ -1,138 +1,417 @@
+import { auth } from "./firebase-config.js";
+import {
+    onAuthStateChanged,
+    signOut,
+    updateProfile,
+    EmailAuthProvider,
+    reauthenticateWithCredential,
+    updatePassword,
+    GoogleAuthProvider,
+    linkWithPopup,
+    unlink,
+} from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+import { initCustomSelect } from "./custom-select.js";
+import { setLanguage, currentLang, t } from "./i18n.js";
+
 const menuToggle = document.getElementById('menuToggle');
 const sidebar = document.getElementById('sidebar');
 const mainContent = document.getElementById('mainContent');
-const nightModeToggle = document.getElementById('nightModeToggle');
-
-// Function to apply dark mode
-function applyDarkMode(isDarkMode) {
-    document.body.classList.toggle('dark-mode', isDarkMode);
-    nightModeToggle.checked = isDarkMode;
-}
 
 // Function to apply menu state
 function applyMenuState(isCollapsed) {
     sidebar.classList.toggle('collapsed', isCollapsed);
     mainContent.classList.toggle('expanded', isCollapsed);
 
-    // Adjust mainContent width dynamically
-    if (isCollapsed) {
-        mainContent.style.width = `calc(100% - 80px)`;
-    } else {
-        mainContent.style.width = `calc(100% - 250px)`;
-    }
-
-    // Toggle the icon between list and x (using bi-list and bi-x)
     const icon = menuToggle.querySelector('i');
     if (isCollapsed) {
-        icon.classList.remove('bi-list');
-        icon.classList.add('bi-x');
+        icon.classList.remove('ti-menu-2');
+        icon.classList.add('ti-x');
     } else {
-        icon.classList.remove('bi-x');
-        icon.classList.add('bi-list');
+        icon.classList.remove('ti-x');
+        icon.classList.add('ti-menu-2');
     }
 }
 
-// Function to save profile to local storage
-function saveProfileToStorage(name, email, bio, imageSrc) {
-    const profile = { name, email, bio, imageSrc };
-    localStorage.setItem('profile', JSON.stringify(profile));
+// Profile picture is cached in localStorage per-account, keyed by the signed-in
+// user's Firebase UID - otherwise every account on the same browser would see
+// each other's cached photo.
+let currentUid = null;
+let currentGooglePhotoURL = null;
+const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e5e7eb'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%239ca3af'/%3E%3Cpath d='M18 88c0-17.7 14.3-32 32-32s32 14.3 32 32' fill='%239ca3af'/%3E%3C/svg%3E";
+
+// A user counts as "signed in with Google" when Google is one of their linked providers.
+function isGoogleUser(user) {
+    return (user.providerData || []).some((p) => p.providerId === 'google.com');
 }
 
-// Function to load profile from local storage
-function loadProfileFromStorage() {
-    const profile = JSON.parse(localStorage.getItem('profile')) || {
-        name: 'John Doe',
-        email: 'johndoe@example.com',
-        bio: 'A short bio about the user.',
-        imageSrc: '' // If no image exists, set to an empty string
+function profileStorageKey() {
+    return currentUid ? `profile_${currentUid}` : null;
+}
+
+function saveImageToStorage(imageSrc) {
+    const key = profileStorageKey();
+    if (!key) return;
+    localStorage.setItem(key, JSON.stringify({ imageSrc }));
+}
+
+function loadAvatarFromStorage() {
+    const key = profileStorageKey();
+    const profile = (key && JSON.parse(localStorage.getItem(key))) || {};
+    document.getElementById('profileImg').src = profile.imageSrc || currentGooglePhotoURL || DEFAULT_AVATAR;
+}
+
+// ===== Personal Information =====
+
+document.getElementById('personalInfoForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('profileNameInput').value.trim();
+    if (!name) {
+        Swal.fire('Name required', 'Please enter your name.', 'warning');
+        return;
+    }
+
+    updateProfile(auth.currentUser, { displayName: name })
+        .then(() => {
+            // Keep the navbar (same page) in sync without waiting for a reload
+            const firstName = name.split(' ')[0];
+            const navbarUserName = document.getElementById('navbarUserName');
+            const navbarProfileName = document.getElementById('navbarProfileName');
+            if (navbarUserName) navbarUserName.textContent = firstName;
+            if (navbarProfileName) navbarProfileName.textContent = name;
+
+            Swal.fire('Saved', 'Your profile has been updated.', 'success');
+        })
+        .catch((error) => {
+            console.error('Error updating profile:', error);
+            Swal.fire('Error', 'Failed to update your profile.', 'error');
+        });
+});
+
+// Downscale to a small square JPEG before storing - a profile picture doesn't need
+// full camera resolution, and full-size photos (often 5-15MB) blow past localStorage's
+// quota, which silently failed to save with no error shown to the user.
+function resizeImageToDataUrl(file, maxSize = 200, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = maxSize;
+                canvas.height = maxSize;
+                const ctx = canvas.getContext('2d');
+                const scale = Math.max(maxSize / img.width, maxSize / img.height);
+                const w = img.width * scale;
+                const h = img.height * scale;
+                ctx.drawImage(img, (maxSize - w) / 2, (maxSize - h) / 2, w, h);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => reject(new Error('Could not read that image.'));
+            img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('Could not read that file.'));
+        reader.readAsDataURL(file);
+    });
+}
+
+// Preview + persist the uploaded profile picture
+function previewProfilePicture(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    resizeImageToDataUrl(file)
+        .then((dataUrl) => {
+            document.getElementById('profileImg').src = dataUrl;
+            try {
+                saveImageToStorage(dataUrl);
+            } catch (err) {
+                console.error('Failed to cache profile picture:', err);
+                Swal.fire('Could not save picture', 'Your browser storage is full. Try clearing some browser data and try again.', 'warning');
+            }
+        })
+        .catch((err) => {
+            console.error('Failed to process profile picture:', err);
+            Swal.fire('Error', 'Could not process that image.', 'error');
+        });
+}
+window.previewProfilePicture = previewProfilePicture;
+
+// ===== Change Password =====
+
+function friendlyAuthError(error) {
+    const map = {
+        'auth/wrong-password': 'Your old password is incorrect.',
+        'auth/invalid-credential': 'Your old password is incorrect.',
+        'auth/weak-password': 'Your new password is too weak (use at least 6 characters).',
+        'auth/too-many-requests': 'Too many attempts. Please try again later.',
+        'auth/requires-recent-login': 'Please sign out and sign back in, then try again.',
     };
-
-    document.getElementById('profileName').textContent = profile.name;
-    document.getElementById('profileEmail').textContent = profile.email;
-    document.getElementById('profileBio').textContent = profile.bio;
-    document.getElementById('profileImg').src = profile.imageSrc || 'default-profile.jpg'; // Set default image if none exists
+    return map[error.code] || error.message;
 }
 
-// Initialize settings from local storage
-document.addEventListener('DOMContentLoaded', () => {
-    const isDarkMode = JSON.parse(localStorage.getItem('darkMode')) || false;
-    const isMenuCollapsed = JSON.parse(localStorage.getItem('menuCollapsed')) || false;
+function renderPasswordCardState(user) {
+    const hasPassword = user.providerData.some((p) => p.providerId === 'password');
+    const form = document.getElementById('passwordForm');
+    const helpText = document.getElementById('passwordHelpText');
+    const saveBtn = document.getElementById('passwordSaveBtn');
 
-    applyDarkMode(isDarkMode);
-    applyMenuState(isMenuCollapsed);
-    loadProfileFromStorage();
+    form.querySelectorAll('input').forEach((input) => { input.disabled = !hasPassword; });
+    saveBtn.disabled = !hasPassword;
 
-    // Add event listener for dark mode toggle
-    nightModeToggle.addEventListener('change', () => {
-        const isChecked = nightModeToggle.checked;
-        localStorage.setItem('darkMode', isChecked);
-        applyDarkMode(isChecked);
+    if (hasPassword) {
+        helpText.style.display = 'none';
+    } else {
+        helpText.textContent = "Password changes aren't available because this account only signs in with Google.";
+        helpText.style.display = 'block';
+    }
+}
+
+document.getElementById('passwordForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const oldPassword = document.getElementById('oldPasswordInput').value;
+    const newPassword = document.getElementById('newPasswordInput').value;
+    const newPasswordAgain = document.getElementById('newPasswordAgainInput').value;
+
+    if (!oldPassword || !newPassword || !newPasswordAgain) {
+        Swal.fire('Missing fields', 'Please fill in all three password fields.', 'warning');
+        return;
+    }
+    if (newPassword !== newPasswordAgain) {
+        Swal.fire('Passwords do not match', 'Double-check your new password.', 'warning');
+        return;
+    }
+    if (newPassword.length < 6) {
+        Swal.fire('Password too short', 'Use at least 6 characters.', 'warning');
+        return;
+    }
+
+    const user = auth.currentUser;
+    const credential = EmailAuthProvider.credential(user.email, oldPassword);
+
+    reauthenticateWithCredential(user, credential)
+        .then(() => updatePassword(user, newPassword))
+        .then(() => {
+            Swal.fire('Password updated', '', 'success');
+            document.getElementById('passwordForm').reset();
+        })
+        .catch((error) => {
+            console.error('Error updating password:', error);
+            Swal.fire('Error', friendlyAuthError(error), 'error');
+        });
+});
+
+// ===== Preferences =====
+
+function initPreferences() {
+    const themeSelect = document.getElementById('themeSelect');
+    const isDarkMode = JSON.parse(localStorage.getItem('darkMode') || 'false');
+    themeSelect.value = isDarkMode ? 'dark' : 'light';
+    initCustomSelect(themeSelect);
+    themeSelect.addEventListener('change', () => {
+        const isDark = themeSelect.value === 'dark';
+        localStorage.setItem('darkMode', JSON.stringify(isDark));
+        document.body.classList.toggle('dark-mode', isDark);
     });
 
-    // Add event listener for menu toggle
+    const languageSelect = document.getElementById('languageSelect');
+    languageSelect.value = currentLang();
+    initCustomSelect(languageSelect);
+    languageSelect.addEventListener('change', () => {
+        setLanguage(languageSelect.value);
+        const langLabel = document.getElementById('langDropdownLabel');
+        if (langLabel) langLabel.textContent = languageSelect.value === 'km' ? 'ភាសាខ្មែរ' : 'English';
+    });
+
+    const COMMON_TIMEZONES = [
+        'UTC', 'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles',
+        'America/Sao_Paulo', 'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Europe/Moscow',
+        'Africa/Cairo', 'Africa/Johannesburg', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Bangkok',
+        'Asia/Phnom_Penh', 'Asia/Shanghai', 'Asia/Tokyo', 'Asia/Seoul', 'Australia/Sydney',
+        'Pacific/Auckland',
+    ];
+    const timezoneSelect = document.getElementById('timezoneSelect');
+    const detectedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timezones = detectedTimezone && !COMMON_TIMEZONES.includes(detectedTimezone)
+        ? [detectedTimezone, ...COMMON_TIMEZONES]
+        : COMMON_TIMEZONES;
+
+    timezones.forEach((tz) => {
+        const opt = document.createElement('option');
+        opt.value = tz;
+        opt.textContent = tz.replace(/_/g, ' ');
+        timezoneSelect.appendChild(opt);
+    });
+    timezoneSelect.value = localStorage.getItem('timezonePref') || detectedTimezone || '';
+    initCustomSelect(timezoneSelect);
+    timezoneSelect.addEventListener('change', () => {
+        localStorage.setItem('timezonePref', timezoneSelect.value);
+    });
+}
+
+// ===== Connected Accounts =====
+
+const googleProvider = new GoogleAuthProvider();
+const PROVIDER_META = {
+    'google.com': { label: 'Google', icon: 'ti-brand-google' },
+    'password': { label: 'Email / Password', icon: 'ti-key' },
+};
+
+function renderConnectedAccounts(user) {
+    const list = document.getElementById('connectedAccountsList');
+    list.innerHTML = '';
+
+    user.providerData.forEach((p) => {
+        const meta = PROVIDER_META[p.providerId] || { label: p.providerId, icon: 'ti-plug' };
+        const item = document.createElement('div');
+        item.className = 'settings-list-item';
+        item.innerHTML = `
+            <div class="settings-list-icon"><i class="ti ${meta.icon}"></i></div>
+            <div class="settings-list-text">
+                <strong>${meta.label}</strong>
+                <span>Connected as ${p.email || p.displayName || ''}</span>
+            </div>
+            <button type="button" class="btn-settings-list-action danger" data-provider="${p.providerId}">Disconnect</button>
+        `;
+        list.appendChild(item);
+    });
+
+    if (!isGoogleUser(user)) {
+        const item = document.createElement('div');
+        item.className = 'settings-list-item';
+        item.innerHTML = `
+            <div class="settings-list-icon"><i class="ti ti-brand-google"></i></div>
+            <div class="settings-list-text">
+                <strong>Google</strong>
+                <span>Not connected</span>
+            </div>
+            <button type="button" class="btn-settings-list-action" id="connectGoogleBtn">Connect</button>
+        `;
+        list.appendChild(item);
+        document.getElementById('connectGoogleBtn').addEventListener('click', connectGoogle);
+    }
+
+    list.querySelectorAll('button[data-provider]').forEach((btn) => {
+        btn.addEventListener('click', () => disconnectProvider(btn.dataset.provider));
+    });
+}
+
+function disconnectProvider(providerId) {
+    const user = auth.currentUser;
+    if (user.providerData.length <= 1) {
+        Swal.fire('Cannot disconnect', 'You need at least one sign-in method connected to your account.', 'warning');
+        return;
+    }
+
+    Swal.fire({
+        title: 'Disconnect this account?',
+        text: 'You will no longer be able to sign in using this method.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, disconnect',
+        cancelButtonText: 'Cancel',
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+        unlink(user, providerId)
+            .then(() => {
+                Swal.fire('Disconnected', '', 'success');
+                renderConnectedAccounts(auth.currentUser);
+                renderPasswordCardState(auth.currentUser);
+            })
+            .catch((error) => {
+                console.error('Error disconnecting provider:', error);
+                Swal.fire('Error', error.message, 'error');
+            });
+    });
+}
+
+function connectGoogle() {
+    linkWithPopup(auth.currentUser, googleProvider)
+        .then(() => {
+            currentGooglePhotoURL = auth.currentUser.photoURL;
+            loadAvatarFromStorage();
+            renderConnectedAccounts(auth.currentUser);
+            renderPasswordCardState(auth.currentUser);
+            Swal.fire('Connected!', 'Your Google account is now linked.', 'success');
+        })
+        .catch((error) => {
+            console.error('Error linking Google account:', error);
+            Swal.fire('Error', error.message, 'error');
+        });
+}
+
+// ===== Devices (current session only - no server-side session tracking) =====
+
+function detectDevice() {
+    const ua = navigator.userAgent;
+    let os = 'Unknown OS';
+    if (/Windows/i.test(ua)) os = 'Windows';
+    else if (/Mac OS X/i.test(ua)) os = 'macOS';
+    else if (/Android/i.test(ua)) os = 'Android';
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+    else if (/Linux/i.test(ua)) os = 'Linux';
+
+    let browser = 'Unknown browser';
+    if (/Edg\//.test(ua)) browser = 'Edge';
+    else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) browser = 'Chrome';
+    else if (/Firefox\//.test(ua)) browser = 'Firefox';
+    else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) browser = 'Safari';
+
+    return { os, browser };
+}
+
+function renderDeviceList() {
+    const { os, browser } = detectDevice();
+    const list = document.getElementById('deviceList');
+    list.innerHTML = `
+        <div class="settings-list-item">
+            <div class="settings-list-icon"><i class="ti ti-device-desktop"></i></div>
+            <div class="settings-list-text">
+                <strong>${browser} on ${os}</strong>
+                <span>Active now &middot; This device</span>
+            </div>
+            <span class="settings-current-badge">Current</span>
+        </div>
+    `;
+}
+
+// ===== Auth guard + populate the real signed-in user =====
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = 'form.html';
+        return;
+    }
+    currentUid = user.uid;
+    currentGooglePhotoURL = isGoogleUser(user) ? user.photoURL : null;
+
+    document.getElementById('profileNameInput').value = user.displayName || '';
+    document.getElementById('profileEmailInput').value = user.email || '';
+    loadAvatarFromStorage();
+
+    renderPasswordCardState(user);
+    renderConnectedAccounts(user);
+    renderDeviceList();
+});
+
+// ===== Page init =====
+
+document.addEventListener('DOMContentLoaded', () => {
+    const isMenuCollapsed = JSON.parse(localStorage.getItem('menuCollapsed')) || false;
+    applyMenuState(isMenuCollapsed);
+
     menuToggle.addEventListener('click', () => {
         const isCollapsed = !sidebar.classList.contains('collapsed');
         localStorage.setItem('menuCollapsed', isCollapsed);
         applyMenuState(isCollapsed);
     });
+
+    initPreferences();
 });
 
-// Edit Profile Function
-function editProfile() {
-    const name = document.getElementById('profileName');
-    const email = document.getElementById('profileEmail');
-    const bio = document.getElementById('profileBio');
+// ===== Logout =====
 
-    // Replace profile info with input fields
-    name.innerHTML = `<input type="text" id="editName" value="${name.textContent.trim()}">`;
-    email.innerHTML = `<input type="email" id="editEmail" value="${email.textContent.trim()}">`;
-    bio.innerHTML = `<textarea id="editBio">${bio.textContent.trim()}</textarea>`;
-
-    // Change the Edit button to Save button
-    const button = document.querySelector('.edit-button');
-    button.innerHTML = 'Save Changes';
-    button.setAttribute('onclick', 'saveProfile()');
-}
-
-// Save Profile Function
-function saveProfile() {
-    const name = document.getElementById('editName').value;
-    const email = document.getElementById('editEmail').value;
-    const bio = document.getElementById('editBio').value;
-    const imageSrc = document.getElementById('profileImg').src; // Get image source
-
-    // Update the displayed profile info
-    document.getElementById('profileName').textContent = name;
-    document.getElementById('profileEmail').textContent = email;
-    document.getElementById('profileBio').textContent = bio;
-
-    // Save to local storage
-    saveProfileToStorage(name, email, bio, imageSrc);
-
-    // Change the button back to Edit
-    const button = document.querySelector('.edit-button');
-    button.innerHTML = 'Edit Profile';
-    button.setAttribute('onclick', 'editProfile()');
-
-    alert('Profile updated and saved!');
-}
-
-// Preview Profile Picture
-function previewProfilePicture(event) {
-    const reader = new FileReader();
-    reader.onload = function () {
-        document.getElementById('profileImg').src = reader.result;
-        // Save the new image to localStorage
-        const name = document.getElementById('profileName').textContent;
-        const email = document.getElementById('profileEmail').textContent;
-        const bio = document.getElementById('profileBio').textContent;
-        saveProfileToStorage(name, email, bio, reader.result); // Save image in localStorage
-    };
-    reader.readAsDataURL(event.target.files[0]);
-}
-
-// Logout Function
 function logout() {
-    alert('You have been logged out.');
-    window.location.href = 'form.html';
+    signOut(auth).then(() => {
+        window.location.href = 'form.html';
+    });
 }
+window.logout = logout;

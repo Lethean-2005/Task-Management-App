@@ -1,0 +1,177 @@
+/* Shared lightweight modal system (used by calendar.html; project.html has its own copy in project.css) */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 24, 39, 0.4);
+    z-index: 3000;
+}
+
+.modal-overlay.open {
+    display: block;
+}
+
+.modal-card {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 460px;
+    max-width: 92vw;
+    max-height: 88vh;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    z-index: 3001;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.modal-card::-webkit-scrollbar {
+    display: none;
+}
+
+.modal-card.open {
+    display: block;
+}
+
+.modal-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-card-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.modal-close-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: #9ca3af;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.modal-close-btn:hover {
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.modal-card-body {
+    padding: 20px 24px 24px;
+}
+
+.modal-card-body .form-group {
+    margin-bottom: 16px;
+}
+
+.modal-card-body .form-control,
+.modal-card-body .form-select {
+    border-radius: 5px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    padding: 9px 12px;
+    width: 100%;
+    font-size: 13px;
+    color: #111827;
+}
+
+.modal-card-body .form-control:focus,
+.modal-card-body .form-select:focus {
+    outline: none;
+    border-color: #9C6CFE;
+    box-shadow: 0 0 0 3px rgba(156, 108, 254, 0.15);
+}
+
+.modal-card-body textarea.form-control {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.modal-card-body .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+.modal-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-modal-primary,
+.btn-modal-secondary {
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-modal-primary {
+    background-color: #9C6CFE;
+    color: #fff;
+}
+
+.btn-modal-primary:hover {
+    background-color: #7C4DFF;
+}
+
+.btn-modal-secondary {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.btn-modal-secondary:hover {
+    background-color: #e5e7eb;
+}
+
+body.dark-mode .modal-card {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+}
+
+body.dark-mode .modal-card-header {
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .modal-card-header h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .modal-card-body .form-label {
+    color: #9ca3af;
+}
+
+body.dark-mode .modal-card-body .form-control,
+body.dark-mode .modal-card-body .form-select {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #e5e7eb;
+}
+
+body.dark-mode .btn-modal-secondary {
+    background-color: #262b33;
+    color: #e5e7eb;
+}

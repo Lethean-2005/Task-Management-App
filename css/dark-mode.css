@@ -1,0 +1,453 @@
+/* Dark theme overrides - applied when <body> has class "dark-mode" */
+
+body.dark-mode {
+    background-color: #15181d;
+    color: #e5e7eb;
+}
+
+body.dark-mode .main-content {
+    background-color: #15181d;
+}
+
+/* Sidebar */
+body.dark-mode .sidebar {
+    background-color: #1c2027;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .sidebar .logo-text {
+    color: #f3f4f6;
+}
+
+body.dark-mode .sidebar .menu li a {
+    color: #9ca3af;
+}
+
+body.dark-mode .sidebar .menu li a:hover {
+    background-color: #262b33;
+    color: #f3f4f6;
+}
+
+body.dark-mode .sidebar .menu li a.active {
+    background-color: #2a2f38;
+    color: #f3f4f6;
+}
+
+body.dark-mode .menu-toggle {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+    color: #9ca3af;
+}
+
+body.dark-mode .menu-toggle:hover {
+    background-color: #262b33;
+    color: #f3f4f6;
+}
+
+/* Topbar + navbar dropdowns */
+body.dark-mode .app-topbar-title,
+body.dark-mode .kanban-title-row h1,
+body.dark-mode .dashboard-header-left h1 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .app-topbar-breadcrumb,
+body.dark-mode .kanban-breadcrumb,
+body.dark-mode .task-detail-breadcrumb {
+    color: #6b7280;
+}
+
+body.dark-mode .navbar-lang-btn,
+body.dark-mode .navbar-profile-btn,
+body.dark-mode .kanban-back-btn,
+body.dark-mode .mobile-menu-btn {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+    color: #d1d5db;
+}
+
+body.dark-mode .mobile-menu-btn:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .navbar-lang-btn:hover,
+body.dark-mode .navbar-profile-btn:hover,
+body.dark-mode .kanban-back-btn:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .navbar-dropdown-menu {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+}
+
+body.dark-mode .navbar-dropdown-item {
+    color: #e5e7eb;
+    border-bottom-color: #262b33;
+}
+
+body.dark-mode .navbar-dropdown-item:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .navbar-profile-summary {
+    border-bottom-color: #262b33;
+}
+
+body.dark-mode .navbar-profile-summary p:first-child {
+    color: #f3f4f6;
+}
+
+body.dark-mode .navbar-verified-badge {
+    color: #4b5563;
+}
+
+body.dark-mode .navbar-verified-badge.is-verified {
+    color: #60a5fa;
+}
+
+body.dark-mode .navbar-admin-badge {
+    color: #c4b5fd;
+}
+
+body.dark-mode .navbar-plan-row {
+    border-top-color: #262b33;
+    border-bottom-color: #262b33;
+}
+
+body.dark-mode .navbar-plan-label {
+    color: #f3f4f6;
+}
+
+body.dark-mode .navbar-plan-upgrade-btn {
+    background-color: #2a2338;
+    color: #c4b5fd;
+}
+
+body.dark-mode .navbar-plan-upgrade-btn:hover {
+    background-color: #34294a;
+}
+
+/* Generic white surfaces / cards */
+body.dark-mode .dashboard-header,
+body.dark-mode .stat-card,
+body.dark-mode .project-card,
+body.dark-mode .card,
+body.dark-mode .contain,
+body.dark-mode .categories-container,
+body.dark-mode .kanban-add-form,
+body.dark-mode .task-detail-panel,
+body.dark-mode .wrapper,
+body.dark-mode .calendar-nav-btn,
+body.dark-mode .settings-card,
+body.dark-mode .pending-stat-card,
+body.dark-mode .pending-task-card {
+    background-color: #1c2027 !important;
+    background-image: none !important;
+    border-color: #2a2f38 !important;
+    color: #e5e7eb;
+}
+
+body.dark-mode .pending-list-header h2,
+body.dark-mode .pending-stat-value,
+body.dark-mode .pending-task-title {
+    color: #f3f4f6;
+}
+
+body.dark-mode .pending-task-bottom {
+    border-top-color: #2a2f38;
+}
+
+body.dark-mode .pending-task-complete-btn,
+body.dark-mode .pending-task-open-btn {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #9ca3af;
+}
+
+body.dark-mode .calendar-nav-btn:hover {
+    background-color: #262b33 !important;
+    color: #f3f4f6;
+}
+
+body.dark-mode .dashboard-header-left p,
+body.dark-mode .stat-card-label,
+body.dark-mode .project-info,
+body.dark-mode .task-detail-field-label,
+body.dark-mode .task-detail-section-label,
+body.dark-mode .task-detail-empty {
+    color: #9ca3af;
+}
+
+body.dark-mode .stat-card-value,
+body.dark-mode .project-title,
+body.dark-mode .kanban-title-icon,
+body.dark-mode .task-detail-title-input,
+body.dark-mode #categories-list li,
+body.dark-mode .card-title,
+body.dark-mode .card-text {
+    color: #f3f4f6;
+}
+
+/* Kanban board */
+body.dark-mode .kanban-column {
+    background-color: #20242c;
+}
+
+body.dark-mode .kanban-col-title {
+    color: #f3f4f6;
+}
+
+body.dark-mode .kanban-col-count {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+    color: #9ca3af;
+}
+
+body.dark-mode .kanban-card {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+}
+
+body.dark-mode .kanban-card-title {
+    color: #f3f4f6;
+}
+
+body.dark-mode .kanban-card-desc {
+    color: #9ca3af;
+}
+
+/* Dashboard welcome + promo banner + board toolbar */
+body.dark-mode .dash-welcome h1 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .dash-welcome p {
+    color: #9ca3af;
+}
+
+body.dark-mode .dash-promo-banner {
+    background-color: #2a2013;
+    border-color: #4a3520;
+}
+
+body.dark-mode .dash-promo-text strong {
+    color: #f3f4f6;
+}
+
+body.dark-mode .dash-promo-text span {
+    color: #d1a35c;
+}
+
+body.dark-mode .dash-promo-btn {
+    background-color: #1c2027;
+    border-color: #4a3520;
+    color: #f0a860;
+}
+
+body.dark-mode .dash-promo-btn:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .dash-board-toolbar {
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .dash-view-tab:hover,
+body.dark-mode .dash-view-tab.active {
+    background-color: #262b33;
+    color: #f3f4f6;
+}
+
+body.dark-mode .dash-filter-select,
+body.dark-mode .dash-search-box {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+    color: #d1d5db;
+}
+
+body.dark-mode .dash-search-box input {
+    color: #e5e7eb;
+}
+
+body.dark-mode .kanban-card-project {
+    color: #9ca3af;
+}
+
+body.dark-mode .kanban-col-empty {
+    color: #6b7280;
+}
+
+/* Settings page */
+body.dark-mode .settings-card-title {
+    color: #f3f4f6;
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .settings-field label {
+    color: #9ca3af;
+}
+
+body.dark-mode .settings-input {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #e5e7eb;
+}
+
+body.dark-mode .settings-input[readonly],
+body.dark-mode .settings-input:disabled {
+    color: #6b7280;
+}
+
+body.dark-mode .settings-list-icon {
+    background-color: #20242c;
+    color: #d1d5db;
+}
+
+body.dark-mode .settings-list-text strong {
+    color: #f3f4f6;
+}
+
+body.dark-mode .btn-settings-list-action {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #d1d5db;
+}
+
+body.dark-mode .btn-settings-list-action:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .btn-settings-logout {
+    background-color: #20242c;
+    border-color: #4a2a2a;
+}
+
+body.dark-mode .btn-settings-logout:hover {
+    background-color: #2a1f1f;
+}
+
+body.dark-mode .kanban-tab:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .kanban-tab.active {
+    background-color: #262b33;
+    color: #f3f4f6;
+}
+
+body.dark-mode .kanban-search {
+    background-color: #1c2027;
+    border-color: #2a2f38;
+}
+
+body.dark-mode .kanban-search input {
+    color: #e5e7eb;
+    background: transparent;
+}
+
+/* Task detail panel */
+body.dark-mode .task-detail-header {
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .task-detail-header-actions button {
+    color: #9ca3af;
+}
+
+body.dark-mode .task-detail-header-actions button:hover {
+    background-color: #262b33;
+    color: #f3f4f6;
+}
+
+body.dark-mode .task-detail-select,
+body.dark-mode .task-detail-field input[type="date"],
+body.dark-mode .task-detail-textarea,
+body.dark-mode .subtask-add-row input {
+    background-color: #20242c;
+    border-color: #2a2f38;
+    color: #e5e7eb;
+}
+
+body.dark-mode .task-detail-section {
+    border-top-color: #262b33;
+}
+
+body.dark-mode .task-detail-tabs {
+    border-bottom-color: #2a2f38;
+}
+
+body.dark-mode .subtask-item {
+    background-color: #20242c;
+}
+
+body.dark-mode .subtask-item span {
+    color: #e5e7eb;
+}
+
+/* Categories list items */
+body.dark-mode #categories-list li {
+    background-color: #20242c !important;
+    border-color: #2a2f38 !important;
+}
+
+/* Forms + inputs (general) */
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode input:not([type="checkbox"]):not([type="radio"]),
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #20242c;
+    border-color: #2a2f38 !important;
+    color: #e5e7eb;
+}
+
+body.dark-mode .form-label {
+    color: #d1d5db;
+}
+
+/* Tables */
+body.dark-mode .table-data,
+body.dark-mode .table {
+    background-color: #1c2027;
+    color: #e5e7eb;
+}
+
+body.dark-mode .table tbody tr:nth-child(odd) {
+    background-color: #1c2027;
+}
+
+body.dark-mode .table tbody tr:nth-child(even) {
+    background-color: #20242c;
+}
+
+body.dark-mode .table tbody tr:hover {
+    background-color: #262b33;
+}
+
+body.dark-mode .table th,
+body.dark-mode .table td {
+    border-color: #2a2f38;
+}
+
+/* SweetAlert2 popups */
+body.dark-mode .swal2-popup {
+    background-color: #1c2027 !important;
+    color: #e5e7eb !important;
+}
+
+body.dark-mode .swal2-title {
+    color: #f3f4f6 !important;
+}
+
+body.dark-mode .swal2-html-container {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .swal2-input,
+body.dark-mode .swal2-textarea,
+body.dark-mode .swal2-select {
+    background-color: #20242c !important;
+    border-color: #2a2f38 !important;
+    color: #e5e7eb !important;
+}
